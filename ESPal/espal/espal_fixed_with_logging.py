@@ -37,6 +37,7 @@ from .device import DeviceDetector, list_esp_devices
 from .monitor import InteractiveMonitor
 from .builder import BuildRunner
 from .configparser import detect_build_system
+from .firmware_manager import FirmwareManager
 
 # Forward declarations
 class ESPalServer:
@@ -207,6 +208,55 @@ class ESPalServer:
             self.logger.info("Quit command received")
             threading.Thread(target=self._delayed_shutdown).start()
             return {'success': True, 'message': 'ESPal server shutting down'}
+
+        elif cmd_type == 'run':
+            # Run command - build then upload
+            if self.espal.is_building:
+                self.logger.warning("Build/upload already in progress")
+                return {'success': False, 'error': 'A build or upload is already in progress'}
+            
+            run_args = command.get('args', None)
+            self.logger.info(f"Starting run (build+upload) with args: {run_args}")
+            
+            # First execute build
+            result = self.espal.run_build_command('build', run_args)
+            if not result:
+                return {'success': False, 'error': 'Failed to start build'}
+            
+            # Set up a delayed upload after build completes
+            def check_and_upload():
+                import time
+                # Wait for build to complete
+                while self.espal.is_building:
+                    time.sleep(1)
+                
+                # Check if build was successful
+                if self.espal.builder.get_exit_code() == 0:
+                    self.logger.info("Build successful, starting upload...")
+                    self.espal.run_build_command('upload', run_args)
+                else:
+                    self.logger.error("Build failed, skipping upload")
+            
+            upload_thread = threading.Thread(target=check_and_upload)
+            upload_thread.daemon = True
+            upload_thread.start()
+            
+            return {'success': True, 'message': 'Run command started (build then upload)', 'cmd_id': 'run'}
+        
+        elif cmd_type == 'clean':
+            # Clean command
+            if self.espal.is_building:
+                self.logger.warning("Build already in progress")
+                return {'success': False, 'error': 'A build is already in progress'}
+            
+            clean_args = command.get('args', None)
+            self.logger.info(f"Starting clean with args: {clean_args}")
+            result = self.espal.run_build_command('clean', clean_args)
+            
+            if result:
+                return {'success': True, 'message': 'Clean started', 'cmd_id': 'clean'}
+            else:
+                return {'success': False, 'error': 'Failed to start clean'}
 
         else:
             self.logger.warning(f"Unknown command type: {cmd_type}")
@@ -422,6 +472,9 @@ class ESPal:
         # Signal handlers
         signal.signal(signal.SIGINT, self._signal_handler)
         signal.signal(signal.SIGTERM, self._signal_handler)
+        
+        # Initialize firmware manager
+        self.firmware_manager = FirmwareManager()
 
     def _signal_handler(self, sig, frame):
         """
@@ -514,6 +567,22 @@ class ESPal:
         """
         self.logger.info(f"Build completed with exit code: {exit_code}")
         self.is_building = False
+
+        # If build was successful, process artifacts
+        if exit_code == 0:
+            try:
+                build_info = self.firmware_manager.process_build_artifacts(
+                    self.project_dir,
+                    self.build_system,
+                    self.config.get_default_environment() if self.config else None
+                )
+                self.logger.info(f"Build artifacts processed: {len(build_info.get('artifacts', []))} files")
+                
+                # Cleanup old builds (keep last 10)
+                self.firmware_manager.cleanup_old_builds(keep_count=10)
+                
+            except Exception as e:
+                self.logger.error(f"Error processing build artifacts: {e}")
 
         # If we stopped monitoring for a build/upload, restart it
         if self.reset_pending and not self.is_monitoring:
@@ -927,6 +996,8 @@ Examples:
   espal monitor                                   - Monitor the first available device
   espal build                                     - Build the current project
   espal upload                                    - Upload firmware to the device
+  espal run                                       - Build and upload firmware
+  espal clean                                     - Clean build artifacts
   espal status                                    - Check status of ESPal server
   espal quit                                      - Exit ESPal server cleanly
 ''')
@@ -954,6 +1025,10 @@ Examples:
     # Clean command
     clean_parser = subparsers.add_parser('clean', help='Clean the project')
     clean_parser.add_argument('clean_args', nargs='?', help='Clean command to run')
+    
+    # Run command
+    run_parser = subparsers.add_parser('run', help='Build and upload firmware')
+    run_parser.add_argument('run_args', nargs='?', help='Run command arguments')
     
     # List command
     list_parser = subparsers.add_parser('list', help='List available devices')
@@ -1058,6 +1133,42 @@ Examples:
                     print(f"Error: {response.get('error', 'Failed to communicate with server')}")
                     return 1
             
+            elif args.command == 'run':
+                # Send run command to server
+                response = ESPalClient.send_command({
+                    'type': 'run',
+                    'args': args.run_args
+                })
+                
+                if response.get('success', False):
+                    print(response.get('message', 'Run command sent to server'))
+                    # Wait for completion
+                    if not ESPalClient.wait_for_command('run', timeout=120):
+                        print("Run command timed out")
+                        return 1
+                    return 0
+                else:
+                    print(f"Error: {response.get('error', 'Unknown error')}")
+                    return 1
+            
+            elif args.command == 'clean':
+                # Send clean command to server  
+                response = ESPalClient.send_command({
+                    'type': 'clean',
+                    'args': args.clean_args
+                })
+                
+                if response.get('success', False):
+                    print(response.get('message', 'Clean command sent to server'))
+                    # Wait for completion
+                    if not ESPalClient.wait_for_command('clean'):
+                        print("Clean command timed out")
+                        return 1
+                    return 0
+                else:
+                    print(f"Error: {response.get('error', 'Unknown error')}")
+                    return 1
+            
             else:
                 print(f"Command '{args.command}' not yet supported via client")
                 return 1
@@ -1123,6 +1234,29 @@ Examples:
                     time.sleep(0.1)
                 
                 return 0 if espal.builder.get_exit_code() == 0 else 1
+            
+            elif args.command == 'run':
+                # Build and upload
+                # First build
+                if not espal.run_build_command('build', args.run_args):
+                    return 1
+                
+                # Wait for build to complete
+                while espal.is_building:
+                    time.sleep(0.1)
+                
+                # If build succeeded, upload
+                if espal.builder.get_exit_code() == 0:
+                    if not espal.run_build_command('upload', args.run_args):
+                        return 1
+                    
+                    # Wait for upload to complete
+                    while espal.is_building:
+                        time.sleep(0.1)
+                    
+                    return 0 if espal.builder.get_exit_code() == 0 else 1
+                else:
+                    return 1
             
             elif args.command == 'status':
                 # Get status information
