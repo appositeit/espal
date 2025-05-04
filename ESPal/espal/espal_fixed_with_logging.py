@@ -834,7 +834,40 @@ class ESPal:
             self.stop_monitor()
             self.reset_pending = True
 
-        if not command and self.build_system:
+        # Check if command is already provided (for platform-specific commands)
+        if command and (command.startswith("platformio") or command.startswith("arduino-cli") or command.startswith("idf.py")):
+            # Platform-specific command provided, enhance it with full paths if needed
+            if command.startswith("platformio"):
+                # Find platformio path
+                project_pio = os.path.join(self.project_dir, "pio-env/bin/platformio")
+                global_pio = "/home/jem/.platformio/penv/bin/platformio"
+                
+                if os.path.exists(project_pio):
+                    pio_path = project_pio
+                elif os.path.exists(global_pio):
+                    pio_path = global_pio
+                else:
+                    import shutil
+                    pio_path = shutil.which("platformio")
+                    if not pio_path:
+                        self.logger.error("PlatformIO not found!")
+                        print("Error: PlatformIO not found!")
+                        return False
+                
+                # Replace platformio with full path
+                command = command.replace("platformio", pio_path, 1)
+                
+            elif command.startswith("arduino-cli") and command_type == "upload":
+                # Add port for arduino upload if not present
+                if "--port" not in command and self.current_device:
+                    command = command.replace(" .", f" --port {self.current_device} .")
+                    
+            elif command.startswith("idf.py") and "flash" in command:
+                # Add port for ESP-IDF flash if not present
+                if "-p" not in command and self.current_device:
+                    command = command.replace(" flash", f" -p {self.current_device} flash")
+        
+        elif not command and self.build_system:
             # Generate command based on build system
             if self.build_system == "platformio":
                 env = self.config.get_default_environment()
@@ -1219,22 +1252,9 @@ Platform-specific commands:
                         print(f"Unknown PlatformIO command: {cmd}")
                         return 1
                     
-                    # Build PlatformIO-specific command
-                    project_pio = os.path.join(espal.project_dir, "pio-env/bin/platformio")
-                    global_pio = "/home/jem/.platformio/penv/bin/platformio"
-                    
-                    if os.path.exists(project_pio):
-                        pio_path = project_pio
-                    elif os.path.exists(global_pio):
-                        pio_path = global_pio
-                    else:
-                        import shutil
-                        pio_path = shutil.which("platformio")
-                        if not pio_path:
-                            print("Error: PlatformIO not found!")
-                            return 1
-                    
-                    pio_command = f"{pio_path} run -e {env}"
+                    # For client mode, just pass the simple command 
+                    # The server will figure out the correct path
+                    pio_command = f"platformio run -e {env}"
                     if cmd == 'upload':
                         pio_command += " --target upload"
                     elif cmd == 'clean':
@@ -1281,9 +1301,8 @@ Platform-specific commands:
                     if cmd == 'build':
                         arduino_command = f"arduino-cli compile --fqbn {board} ."
                     elif cmd == 'upload':
-                        port = espal.current_device if espal.current_device else ""
-                        port_arg = f"--port {port}" if port else ""
-                        arduino_command = f"arduino-cli upload --fqbn {board} {port_arg} ."
+                        # For client mode, let the server figure out the port
+                        arduino_command = f"arduino-cli upload --fqbn {board} ."
                     elif cmd == 'clean':
                         arduino_command = f"arduino-cli compile --clean --fqbn {board} ."
                     
@@ -1330,9 +1349,8 @@ Platform-specific commands:
                     if cmd == 'build':
                         idf_command = f"idf.py {target_arg} build"
                     elif cmd == 'flash':
-                        port = espal.current_device if espal.current_device else ""
-                        port_arg = f"-p {port}" if port else ""
-                        idf_command = f"idf.py {target_arg} {port_arg} flash"
+                        # For client mode, let the server figure out the port
+                        idf_command = f"idf.py {target_arg} flash"
                     elif cmd == 'clean':
                         idf_command = f"idf.py {target_arg} clean"
                     
