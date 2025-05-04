@@ -1000,6 +1000,21 @@ Examples:
   espal clean                                     - Clean build artifacts
   espal status                                    - Check status of ESPal server
   espal quit                                      - Exit ESPal server cleanly
+
+Platform-specific commands:
+  espal platformio esp32dev build                 - Build using PlatformIO
+  espal platformio esp32dev upload                - Upload using PlatformIO
+  espal platformio esp32dev run                   - Build and upload using PlatformIO
+  espal platformio esp32dev clean                 - Clean PlatformIO build
+  espal platformio esp32dev monitor               - Monitor using PlatformIO
+
+  espal arduino esp32:esp32:esp32 build           - Build using Arduino CLI
+  espal arduino esp32:esp32:esp32 upload          - Upload using Arduino CLI
+  espal arduino esp32:esp32:esp32 clean           - Clean Arduino build
+
+  espal espidf esp32 build                        - Build using ESP-IDF
+  espal espidf esp32 flash                        - Flash using ESP-IDF
+  espal espidf esp32 clean                        - Clean ESP-IDF build
 ''')
     
     # Global options
@@ -1038,6 +1053,19 @@ Examples:
     
     # Quit command
     quit_parser = subparsers.add_parser('quit', help='Cleanly exit any running ESPal instances')
+    
+    # Platform-specific commands
+    platformio_parser = subparsers.add_parser('platformio', help='PlatformIO commands')
+    platformio_parser.add_argument('environment', help='PlatformIO environment')
+    platformio_parser.add_argument('platformio_command', help='PlatformIO command (build, upload, run, clean, monitor)')
+    
+    arduino_parser = subparsers.add_parser('arduino', help='Arduino commands')
+    arduino_parser.add_argument('board', help='Arduino board (e.g. esp32:esp32:esp32)')
+    arduino_parser.add_argument('arduino_command', help='Arduino command (build, upload, clean, monitor)')
+    
+    espidf_parser = subparsers.add_parser('espidf', help='ESP-IDF commands')
+    espidf_parser.add_argument('target', nargs='?', help='ESP-IDF target chip')
+    espidf_parser.add_argument('espidf_command', help='ESP-IDF command (build, flash, monitor, clean)')
     
     args = parser.parse_args()
     
@@ -1169,6 +1197,161 @@ Examples:
                     print(f"Error: {response.get('error', 'Unknown error')}")
                     return 1
             
+            elif args.command == 'platformio':
+                # Handle PlatformIO commands
+                env = args.environment
+                cmd = args.platformio_command
+                
+                if cmd == 'monitor':
+                    # Just start the monitor (not supported via client yet)
+                    print("Monitor via client is not yet supported. Please use the main instance.")
+                    return 1
+                else:
+                    # Map to standard commands
+                    command_map = {
+                        'build': 'build',
+                        'upload': 'upload',
+                        'run': 'run',
+                        'clean': 'clean'
+                    }
+                    
+                    if cmd not in command_map:
+                        print(f"Unknown PlatformIO command: {cmd}")
+                        return 1
+                    
+                    # Build PlatformIO-specific command
+                    project_pio = os.path.join(espal.project_dir, "pio-env/bin/platformio")
+                    global_pio = "/home/jem/.platformio/penv/bin/platformio"
+                    
+                    if os.path.exists(project_pio):
+                        pio_path = project_pio
+                    elif os.path.exists(global_pio):
+                        pio_path = global_pio
+                    else:
+                        import shutil
+                        pio_path = shutil.which("platformio")
+                        if not pio_path:
+                            print("Error: PlatformIO not found!")
+                            return 1
+                    
+                    pio_command = f"{pio_path} run -e {env}"
+                    if cmd == 'upload':
+                        pio_command += " --target upload"
+                    elif cmd == 'clean':
+                        pio_command += " --target clean"
+                    
+                    # Send to server
+                    response = ESPalClient.send_command({
+                        'type': command_map[cmd],
+                        'args': pio_command
+                    })
+                    
+                    if response.get('success', False):
+                        print(response.get('message', f'{cmd} command sent to server'))
+                        if not ESPalClient.wait_for_command(command_map[cmd]):
+                            print(f"{cmd} command timed out")
+                            return 1
+                        return 0
+                    else:
+                        print(f"Error: {response.get('error', 'Unknown error')}")
+                        return 1
+            
+            elif args.command == 'arduino':
+                # Handle Arduino commands
+                board = args.board
+                cmd = args.arduino_command
+                
+                if cmd == 'monitor':
+                    # Just start the monitor (not supported via client yet)
+                    print("Monitor via client is not yet supported. Please use the main instance.")
+                    return 1
+                else:
+                    # Map to standard commands
+                    command_map = {
+                        'build': 'build',
+                        'upload': 'upload',
+                        'clean': 'clean'
+                    }
+                    
+                    if cmd not in command_map:
+                        print(f"Unknown Arduino command: {cmd}")
+                        return 1
+                    
+                    # Build Arduino-specific command
+                    if cmd == 'build':
+                        arduino_command = f"arduino-cli compile --fqbn {board} ."
+                    elif cmd == 'upload':
+                        port = espal.current_device if espal.current_device else ""
+                        port_arg = f"--port {port}" if port else ""
+                        arduino_command = f"arduino-cli upload --fqbn {board} {port_arg} ."
+                    elif cmd == 'clean':
+                        arduino_command = f"arduino-cli compile --clean --fqbn {board} ."
+                    
+                    # Send to server
+                    response = ESPalClient.send_command({
+                        'type': command_map[cmd],
+                        'args': arduino_command
+                    })
+                    
+                    if response.get('success', False):
+                        print(response.get('message', f'{cmd} command sent to server'))
+                        if not ESPalClient.wait_for_command(command_map[cmd]):
+                            print(f"{cmd} command timed out")
+                            return 1
+                        return 0
+                    else:
+                        print(f"Error: {response.get('error', 'Unknown error')}")
+                        return 1
+            
+            elif args.command == 'espidf':
+                # Handle ESP-IDF commands
+                target = args.target
+                cmd = args.espidf_command
+                
+                if cmd == 'monitor':
+                    # Just start the monitor (not supported via client yet)
+                    print("Monitor via client is not yet supported. Please use the main instance.")
+                    return 1
+                else:
+                    # Map to standard commands
+                    command_map = {
+                        'build': 'build',
+                        'flash': 'upload',
+                        'clean': 'clean'
+                    }
+                    
+                    if cmd not in command_map:
+                        print(f"Unknown ESP-IDF command: {cmd}")
+                        return 1
+                    
+                    # Build ESP-IDF-specific command
+                    target_arg = f"-B build-{target}" if target else ""
+                    
+                    if cmd == 'build':
+                        idf_command = f"idf.py {target_arg} build"
+                    elif cmd == 'flash':
+                        port = espal.current_device if espal.current_device else ""
+                        port_arg = f"-p {port}" if port else ""
+                        idf_command = f"idf.py {target_arg} {port_arg} flash"
+                    elif cmd == 'clean':
+                        idf_command = f"idf.py {target_arg} clean"
+                    
+                    # Send to server
+                    response = ESPalClient.send_command({
+                        'type': command_map[cmd],
+                        'args': idf_command
+                    })
+                    
+                    if response.get('success', False):
+                        print(response.get('message', f'{cmd} command sent to server'))
+                        if not ESPalClient.wait_for_command(command_map[cmd]):
+                            print(f"{cmd} command timed out")
+                            return 1
+                        return 0
+                    else:
+                        print(f"Error: {response.get('error', 'Unknown error')}")
+                        return 1
+            
             else:
                 print(f"Command '{args.command}' not yet supported via client")
                 return 1
@@ -1281,6 +1464,116 @@ Examples:
                 # Quit the server
                 espal.server.stop()
                 return 0
+            
+            elif args.command == 'platformio':
+                # PlatformIO commands
+                env = args.environment
+                cmd = args.platformio_command
+                
+                if cmd == 'monitor':
+                    # Just start the monitor
+                    if not espal.start_monitor(args.baudrate):
+                        return 1
+                    espal.wait_for_completion()
+                    return 0
+                else:
+                    # Build PlatformIO-specific command
+                    project_pio = os.path.join(espal.project_dir, "pio-env/bin/platformio")
+                    global_pio = "/home/jem/.platformio/penv/bin/platformio"
+                    
+                    if os.path.exists(project_pio):
+                        pio_path = project_pio
+                    elif os.path.exists(global_pio):
+                        pio_path = global_pio
+                    else:
+                        import shutil
+                        pio_path = shutil.which("platformio")
+                        if not pio_path:
+                            print("Error: PlatformIO not found!")
+                            return 1
+                    
+                    command = f"{pio_path} run -e {env}"
+                    if cmd == 'upload':
+                        command += " --target upload"
+                    elif cmd == 'clean':
+                        command += " --target clean"
+                    
+                    # Execute the command
+                    if not espal.run_build_command(cmd, command):
+                        return 1
+                    
+                    # Wait for command to complete
+                    while espal.is_building:
+                        time.sleep(0.1)
+                    
+                    return 0 if espal.builder.get_exit_code() == 0 else 1
+            
+            elif args.command == 'arduino':
+                # Arduino commands
+                board = args.board
+                cmd = args.arduino_command
+                
+                if cmd == 'monitor':
+                    # Just start the monitor
+                    if not espal.start_monitor(args.baudrate):
+                        return 1
+                    espal.wait_for_completion()
+                    return 0
+                else:
+                    # Build Arduino-specific command
+                    if cmd == 'build':
+                        command = f"arduino-cli compile --fqbn {board} ."
+                    elif cmd == 'upload':
+                        port = args.device or espal.current_device or ""
+                        port_arg = f"--port {port}" if port else ""
+                        command = f"arduino-cli upload --fqbn {board} {port_arg} ."
+                    elif cmd == 'clean':
+                        command = f"arduino-cli compile --clean --fqbn {board} ."
+                    
+                    # Execute the command
+                    if not espal.run_build_command(cmd, command):
+                        return 1
+                    
+                    # Wait for command to complete
+                    while espal.is_building:
+                        time.sleep(0.1)
+                    
+                    return 0 if espal.builder.get_exit_code() == 0 else 1
+            
+            elif args.command == 'espidf':
+                # ESP-IDF commands
+                target = args.target
+                cmd = args.espidf_command
+                
+                if cmd == 'monitor':
+                    # Just start the monitor
+                    if not espal.start_monitor(args.baudrate):
+                        return 1
+                    espal.wait_for_completion()
+                    return 0
+                else:
+                    # Build ESP-IDF-specific command
+                    target_arg = f"-B build-{target}" if target else ""
+                    
+                    if cmd == 'build':
+                        command = f"idf.py {target_arg} build"
+                    elif cmd == 'flash':
+                        port = args.device or espal.current_device or ""
+                        port_arg = f"-p {port}" if port else ""
+                        command = f"idf.py {target_arg} {port_arg} flash"
+                    elif cmd == 'clean':
+                        command = f"idf.py {target_arg} clean"
+                    
+                    # Execute the command
+                    command_type = 'upload' if cmd == 'flash' else cmd
+                    if not espal.run_build_command(command_type, command):
+                        return 1
+                    
+                    # Wait for command to complete
+                    while espal.is_building:
+                        time.sleep(0.1)
+                    
+                    return 0 if espal.builder.get_exit_code() == 0 else 1
             
             return 0
         
