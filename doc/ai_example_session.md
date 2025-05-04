@@ -41,6 +41,12 @@ espal monitor
 
 # If monitor is already running on another instance:
 espal --force-new monitor
+
+# View monitor output in real-time (in another terminal)
+tail -f /home/jem/development/espal/ESPal/logs/monitor/monitor.log
+
+# View last 100 lines of monitor output
+tail -n 100 /home/jem/development/espal/ESPal/logs/monitor/monitor.log
 ```
 
 ### 4. Platform-Specific Build Example
@@ -128,4 +134,6 @@ espal espidf esp32 flash
 | Build Output | `/home/jem/development/espal/ESPal/logs/build/build.log` |
 | Upload Output | `/home/jem/development/espal/ESPal/logs/build/upload.log` |
 | Clean Output | `/home/jem/development/espal/ESPal/logs/build/clean.log` |
+| Monitor Output | `/home/jem/development/espal/ESPal/logs/monitor/monitor.log` |
 | All Build Logs | `/home/jem/development/espal/ESPal/logs/build/` |
+| All Monitor Logs | `/home/jem/development/espal/ESPal/logs/monitor/` |

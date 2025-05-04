@@ -35,6 +35,9 @@ tail -f /home/jem/development/espal/ESPal/logs/build/build.log
 
 # Upload progress
 tail -f /home/jem/development/espal/ESPal/logs/build/upload.log
+
+# Monitor output (serial data)
+tail -f /home/jem/development/espal/ESPal/logs/monitor/monitor.log
 ```
 
 ## Important Paths

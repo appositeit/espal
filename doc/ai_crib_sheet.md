@@ -97,7 +97,7 @@ espal espidf esp32 monitor
 tail -f /tmp/espal.log
 ```
 
-#### Build/Upload Logs
+#### Build/Upload/Monitor Logs
 ```bash
 # Latest build log (symlink)
 tail -f /home/jem/development/espal/ESPal/logs/build/build.log
@@ -108,8 +108,14 @@ tail -f /home/jem/development/espal/ESPal/logs/build/upload.log
 # Latest clean log (symlink)
 tail -f /home/jem/development/espal/ESPal/logs/build/clean.log
 
+# Latest monitor log (symlink) - Serial output from ESP32
+tail -f /home/jem/development/espal/ESPal/logs/monitor/monitor.log
+
 # All build logs directory
 ls -la /home/jem/development/espal/ESPal/logs/build/
+
+# All monitor logs directory  
+ls -la /home/jem/development/espal/ESPal/logs/monitor/
 ```
 
 ### Firmware Management
@@ -187,6 +193,7 @@ pkill -f espal
 - **Firmware builds**: `~/.espal/firmware/builds/`
 - **Latest firmware**: `~/.espal/firmware/latest/`
 - **Build logs**: `/home/jem/development/espal/ESPal/logs/build/`
+- **Monitor logs**: `/home/jem/development/espal/ESPal/logs/monitor/`
 
 ### Tips for AI
 

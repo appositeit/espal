@@ -41,6 +41,9 @@ tail -f /tmp/espal.log
 tail -f /home/jem/development/espal/ESPal/logs/build/build.log
 tail -f /home/jem/development/espal/ESPal/logs/build/upload.log
 tail -f /home/jem/development/espal/ESPal/logs/build/clean.log
+
+# Monitor log (serial output from ESP32)
+tail -f /home/jem/development/espal/ESPal/logs/monitor/monitor.log
 ```
 
 ### Important Locations
@@ -49,6 +52,7 @@ tail -f /home/jem/development/espal/ESPal/logs/build/clean.log
 - **Test Project**: `/home/jem/development/esp32_lcd_1.28`
 - **Firmware Storage**: `~/.espal/firmware/`
 - **Build Logs**: `/home/jem/development/espal/ESPal/logs/build/`
+- **Monitor Logs**: `/home/jem/development/espal/ESPal/logs/monitor/`
 
 ## AI Best Practices
 
