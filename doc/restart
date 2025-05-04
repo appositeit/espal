@@ -1,0 +1,15 @@
+Let's treat this as a subproject. Start by writing a project_overview.md file in the project directory:
+
+Project Directory: /home/jem/development/espal
+
+- General Project Maintenance
+	- Please write progress_<timestamp> updates every now and then to keep track
+	  of progress. They should be written in the doc/progress directory of the project directory.  
+	- Keep code modular. We will need to evolve the project and change direction, so we want to create building blocks that we can reuse, reassemble, and discard.
+	- Remember you can do point edits using edit_block rather than rewriting the whole file.
+	- Where possible don't write large files, write a series of smaller files to avoid message length issues. If you need to write large files, write the first section then extend it with edit_block.  
+	- Write unit tests, run and debug them for each file containing code, if coding is required.
+	- Remember you can look search the web and fetch content. Look for existing tools before writing your own.
+  - If you need to do anything as root you can "ssh root" which does not require a password.
+  - If uploads are failing, check the permissions on the serial device.
+  - 
