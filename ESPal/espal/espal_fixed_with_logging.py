@@ -185,7 +185,13 @@ class ESPalServer:
             result = self.espal.run_build_command('upload', upload_args)
 
             if result:
-                return {'success': True, 'message': 'Upload started', 'cmd_id': 'upload'}
+                timestamp = datetime.datetime.now().strftime('%Y/%m/%d %H:%M')
+                return {
+                    'success': True, 
+                    'message': f'Upload started at {timestamp}', 
+                    'cmd_id': 'upload',
+                    'timestamp': timestamp
+                }
             else:
                 return {'success': False, 'error': 'Failed to start upload'}
 
@@ -241,7 +247,13 @@ class ESPalServer:
             upload_thread.daemon = True
             upload_thread.start()
             
-            return {'success': True, 'message': 'Run command started (build then upload)', 'cmd_id': 'run'}
+            timestamp = datetime.datetime.now().strftime('%Y/%m/%d %H:%M')
+            return {
+                'success': True, 
+                'message': f'Run command started at {timestamp} (build then upload)', 
+                'cmd_id': 'run',
+                'timestamp': timestamp
+            }
         
         elif cmd_type == 'clean':
             # Clean command
@@ -1156,7 +1168,10 @@ Platform-specific commands:
                 })
                 
                 if response.get('success', False):
-                    print(response.get('message', 'Upload command sent to server'))
+                    # Display message with timestamp
+                    timestamp = response.get('timestamp', datetime.datetime.now().strftime('%Y/%m/%d %H:%M'))
+                    print(f"Upload started at {timestamp}")
+                    
                     # Wait for completion if needed
                     if not ESPalClient.wait_for_command('upload'):
                         print("Upload command timed out")
@@ -1202,7 +1217,10 @@ Platform-specific commands:
                 })
                 
                 if response.get('success', False):
-                    print(response.get('message', 'Run command sent to server'))
+                    # Display message with timestamp
+                    timestamp = response.get('timestamp', datetime.datetime.now().strftime('%Y/%m/%d %H:%M'))
+                    print(f"Run command started at {timestamp} (build then upload)")
+                    
                     # Wait for completion
                     if not ESPalClient.wait_for_command('run', timeout=120):
                         print("Run command timed out")
@@ -1416,6 +1434,9 @@ Platform-specific commands:
             
             elif args.command == 'upload':
                 # Upload firmware
+                timestamp = datetime.datetime.now().strftime('%Y/%m/%d %H:%M')
+                print(f"Upload started at {timestamp}")
+                
                 if not espal.run_build_command('upload', args.upload_args):
                     return 1
                 

@@ -143,6 +143,11 @@ class CommandRunner:
             self.running = False
             return False
         
+        # Write timestamp header
+        timestamp = datetime.datetime.now().strftime('%Y/%m/%d %H:%M')
+        header = f"=== {command_name.capitalize()} session started at {timestamp} ===\n\n"
+        self.log_file.write(header.encode('utf-8'))
+        
         # Log command
         if isinstance(command, list):
             cmd_str = " ".join(command)
@@ -233,7 +238,7 @@ class CommandRunner:
             self.logger.info(f"Process completed with exit code: {self.exit_code}")
             
             # Add exit message to log
-            timestamp = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+            timestamp = datetime.datetime.now().strftime('%Y/%m/%d %H:%M')
             exit_msg = f"\n[{timestamp}] Command exited with code {self.exit_code}\n"
             self.log_file.write(exit_msg.encode('utf-8'))
             self.log_file.flush()

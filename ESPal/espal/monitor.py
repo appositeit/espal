@@ -109,6 +109,13 @@ class SerialMonitor:
         try:
             self.log_file = open(self.log_file_path, 'wb')
             self._update_symlink()
+            
+            # Write timestamp header to log file
+            timestamp = datetime.datetime.now().strftime('%Y/%m/%d %H:%M')
+            header = f"=== Monitor session started at {timestamp} ===\n\n"
+            self.log_file.write(header.encode('utf-8'))
+            self.log_file.flush()
+            
         except IOError as e:
             print(f"Error opening log file: {e}")
             self.serial_conn.close()
