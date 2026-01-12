@@ -26,19 +26,30 @@ These operations conflict because only one process can hold the port at a time. 
 
 ## Installation
 
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/espal.git
-cd espal
+### Using pipx (recommended)
 
-# Install the package
+```bash
+pipx install espal
+```
+
+### Using pip
+
+```bash
+pip install espal
+```
+
+### From source
+
+```bash
+git clone https://github.com/appositeit/espal.git
+cd espal
 pip install -e .
 ```
 
-### Dependencies
+### Requirements
 
 - Python 3.10+
-- pyserial
+- Linux or macOS (uses Unix sockets)
 
 ## Quick Start
 
