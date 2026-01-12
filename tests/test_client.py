@@ -9,8 +9,8 @@ import time
 import tempfile
 import os
 from unittest.mock import Mock, patch, MagicMock
-from espal.client import ESPalClient, DaemonNotRunning, print_data_message, print_build_output
-from espal.protocol import (
+from esppal.client import ESPalClient, DaemonNotRunning, print_data_message, print_build_output
+from esppal.protocol import (
     StatusMessage, SubscribedMessage, ErrorMessage, DataMessage,
     BuildOutputMessage, BuildCompleteMessage, MarkerMessage
 )
@@ -30,7 +30,7 @@ def temp_socket_path():
 @pytest.fixture
 def mock_socket():
     """Create a mock socket."""
-    with patch("espal.client.socket") as mock:
+    with patch("esppal.client.socket") as mock:
         sock = MagicMock()
         mock.socket.return_value = sock
         mock.AF_UNIX = socket.AF_UNIX
@@ -45,15 +45,15 @@ class TestClientBasics:
 
     def test_initial_state(self):
         """Client starts disconnected."""
-        with patch("espal.client.get_socket_path", return_value="/tmp/test.sock"):
-            with patch("espal.client.get_pid_path", return_value="/tmp/test.pid"):
+        with patch("esppal.client.get_socket_path", return_value="/tmp/test.sock"):
+            with patch("esppal.client.get_pid_path", return_value="/tmp/test.pid"):
                 client = ESPalClient()
                 assert not client.connected
 
     def test_socket_path(self):
         """Client uses correct socket path."""
-        with patch("espal.client.get_socket_path", return_value="/tmp/test.sock"):
-            with patch("espal.client.get_pid_path", return_value="/tmp/test.pid"):
+        with patch("esppal.client.get_socket_path", return_value="/tmp/test.sock"):
+            with patch("esppal.client.get_pid_path", return_value="/tmp/test.pid"):
                 client = ESPalClient(vid="10c4", pid="ea60")
                 assert "/tmp/test.sock" in client.socket_path
 
@@ -70,8 +70,8 @@ class TestConnection:
             f.write(str(os.getpid()))
 
         try:
-            with patch("espal.client.get_socket_path", return_value=temp_socket_path):
-                with patch("espal.client.get_pid_path", return_value=pid_path):
+            with patch("esppal.client.get_socket_path", return_value=temp_socket_path):
+                with patch("esppal.client.get_pid_path", return_value=pid_path):
                     client = ESPalClient(auto_spawn=False)
 
                     assert client.connect()
@@ -84,8 +84,8 @@ class TestConnection:
         """Connect fails when daemon not running and auto_spawn disabled."""
         pid_path = temp_socket_path.replace(".sock", ".pid")
 
-        with patch("espal.client.get_socket_path", return_value=temp_socket_path):
-            with patch("espal.client.get_pid_path", return_value=pid_path):
+        with patch("esppal.client.get_socket_path", return_value=temp_socket_path):
+            with patch("esppal.client.get_pid_path", return_value=pid_path):
                 client = ESPalClient(auto_spawn=False)
 
                 with pytest.raises(DaemonNotRunning):
@@ -99,8 +99,8 @@ class TestConnection:
             f.write(str(os.getpid()))
 
         try:
-            with patch("espal.client.get_socket_path", return_value=temp_socket_path):
-                with patch("espal.client.get_pid_path", return_value=pid_path):
+            with patch("esppal.client.get_socket_path", return_value=temp_socket_path):
+                with patch("esppal.client.get_pid_path", return_value=pid_path):
                     client = ESPalClient(auto_spawn=False)
                     client.connect()
                     client.disconnect()
@@ -127,8 +127,8 @@ class TestStatus:
         mock_socket.recv.return_value = status_response
 
         try:
-            with patch("espal.client.get_socket_path", return_value=temp_socket_path):
-                with patch("espal.client.get_pid_path", return_value=pid_path):
+            with patch("esppal.client.get_socket_path", return_value=temp_socket_path):
+                with patch("esppal.client.get_pid_path", return_value=pid_path):
                     client = ESPalClient(auto_spawn=False)
                     status = client.status()
 
@@ -155,8 +155,8 @@ class TestSubscription:
         mock_socket.recv.return_value = subscribe_response
 
         try:
-            with patch("espal.client.get_socket_path", return_value=temp_socket_path):
-                with patch("espal.client.get_pid_path", return_value=pid_path):
+            with patch("esppal.client.get_socket_path", return_value=temp_socket_path):
+                with patch("esppal.client.get_pid_path", return_value=pid_path):
                     client = ESPalClient(auto_spawn=False)
 
                     result = client.subscribe(mode="live")
@@ -188,8 +188,8 @@ class TestSubscription:
         mock_socket.recv.side_effect = responses
 
         try:
-            with patch("espal.client.get_socket_path", return_value=temp_socket_path):
-                with patch("espal.client.get_pid_path", return_value=pid_path):
+            with patch("esppal.client.get_socket_path", return_value=temp_socket_path):
+                with patch("esppal.client.get_pid_path", return_value=pid_path):
                     client = ESPalClient(auto_spawn=False)
                     client.subscribe(mode="live", on_data=on_data)
 
@@ -222,8 +222,8 @@ class TestBuild:
         mock_socket.recv.side_effect = responses
 
         try:
-            with patch("espal.client.get_socket_path", return_value=temp_socket_path):
-                with patch("espal.client.get_pid_path", return_value=pid_path):
+            with patch("esppal.client.get_socket_path", return_value=temp_socket_path):
+                with patch("esppal.client.get_pid_path", return_value=pid_path):
                     client = ESPalClient(auto_spawn=False)
                     result = client.build(wait=True)
 
@@ -254,8 +254,8 @@ class TestBuild:
         mock_socket.recv.side_effect = responses
 
         try:
-            with patch("espal.client.get_socket_path", return_value=temp_socket_path):
-                with patch("espal.client.get_pid_path", return_value=pid_path):
+            with patch("esppal.client.get_socket_path", return_value=temp_socket_path):
+                with patch("esppal.client.get_pid_path", return_value=pid_path):
                     client = ESPalClient(auto_spawn=False)
                     client.build(wait=True, on_output=on_output)
 
@@ -277,8 +277,8 @@ class TestShutdown:
             f.write(str(os.getpid()))
 
         try:
-            with patch("espal.client.get_socket_path", return_value=temp_socket_path):
-                with patch("espal.client.get_pid_path", return_value=pid_path):
+            with patch("esppal.client.get_socket_path", return_value=temp_socket_path):
+                with patch("esppal.client.get_pid_path", return_value=pid_path):
                     client = ESPalClient(auto_spawn=False)
                     result = client.shutdown()
 

@@ -5,11 +5,11 @@ Tests for the CLI module.
 import pytest
 import argparse
 from unittest.mock import Mock, patch, MagicMock
-from espal.espal import (
+from esppal.esppal import (
     _parse_vidpid, _handle_status_command, _handle_daemon_command
 )
-from espal.client import DaemonNotRunning
-from espal.protocol import StatusMessage
+from esppal.client import DaemonNotRunning
+from esppal.protocol import StatusMessage
 
 
 class TestParseVidPid:
@@ -69,7 +69,7 @@ class TestHandleStatusCommand:
             vid_pid="10c4:ea60"
         )
 
-        with patch('espal.espal.ESPalClient') as MockClient:
+        with patch('esppal.esppal.ESPalClient') as MockClient:
             client = MockClient.return_value
             client.status.return_value = mock_status
             client.disconnect.return_value = None
@@ -83,7 +83,7 @@ class TestHandleStatusCommand:
         """Status shows error when daemon not running."""
         args = argparse.Namespace(vid=None, pid=None, vidpid=None, device=None)
 
-        with patch('espal.espal.ESPalClient') as MockClient:
+        with patch('esppal.esppal.ESPalClient') as MockClient:
             client = MockClient.return_value
             client.status.return_value = None
             client.disconnect.return_value = None
@@ -96,7 +96,7 @@ class TestHandleStatusCommand:
         """Status handles DaemonNotRunning exception."""
         args = argparse.Namespace(vid=None, pid=None, vidpid=None, device=None)
 
-        with patch('espal.espal.ESPalClient') as MockClient:
+        with patch('esppal.esppal.ESPalClient') as MockClient:
             client = MockClient.return_value
             client.status.side_effect = DaemonNotRunning("Not running")
             client.disconnect.return_value = None
@@ -116,7 +116,7 @@ class TestHandleDaemonCommand:
             daemon_command='stop'
         )
 
-        with patch('espal.espal.ESPalClient') as MockClient:
+        with patch('esppal.esppal.ESPalClient') as MockClient:
             client = MockClient.return_value
             client.shutdown.return_value = True
             client.disconnect.return_value = None
@@ -133,7 +133,7 @@ class TestHandleDaemonCommand:
             daemon_command='stop'
         )
 
-        with patch('espal.espal.ESPalClient') as MockClient:
+        with patch('esppal.esppal.ESPalClient') as MockClient:
             client = MockClient.return_value
             client.shutdown.return_value = False
             client.disconnect.return_value = None
@@ -171,7 +171,7 @@ class TestHandleDaemonCommand:
             vid_pid="10c4:ea60"
         )
 
-        with patch('espal.espal.ESPalClient') as MockClient:
+        with patch('esppal.esppal.ESPalClient') as MockClient:
             client = MockClient.return_value
             client.status.return_value = mock_status
             client.disconnect.return_value = None
@@ -186,12 +186,12 @@ class TestMonitorArgParsing:
 
     def test_monitor_has_since_upload_flag(self):
         """Monitor parser has --since-upload flag."""
-        from espal.espal import main
+        from esppal.esppal import main
         import sys
 
         # We can't easily test the full main() but we can verify the
         # argument parsing by checking help output contains the flags
-        with patch.object(sys, 'argv', ['espal', 'monitor', '--help']):
+        with patch.object(sys, 'argv', ['esppal', 'monitor', '--help']):
             with pytest.raises(SystemExit) as exc:
                 main()
             # --help exits with 0
@@ -199,30 +199,30 @@ class TestMonitorArgParsing:
 
     def test_monitor_has_tail_flag(self):
         """Monitor parser has --tail flag."""
-        from espal.espal import main
+        from esppal.esppal import main
         import sys
 
-        with patch.object(sys, 'argv', ['espal', 'monitor', '--help']):
+        with patch.object(sys, 'argv', ['esppal', 'monitor', '--help']):
             with pytest.raises(SystemExit) as exc:
                 main()
             assert exc.value.code == 0
 
     def test_monitor_has_replay_flag(self):
         """Monitor parser has --replay flag."""
-        from espal.espal import main
+        from esppal.esppal import main
         import sys
 
-        with patch.object(sys, 'argv', ['espal', 'monitor', '--help']):
+        with patch.object(sys, 'argv', ['esppal', 'monitor', '--help']):
             with pytest.raises(SystemExit) as exc:
                 main()
             assert exc.value.code == 0
 
     def test_monitor_has_legacy_flag(self):
         """Monitor parser has --legacy flag."""
-        from espal.espal import main
+        from esppal.esppal import main
         import sys
 
-        with patch.object(sys, 'argv', ['espal', 'monitor', '--help']):
+        with patch.object(sys, 'argv', ['esppal', 'monitor', '--help']):
             with pytest.raises(SystemExit) as exc:
                 main()
             assert exc.value.code == 0

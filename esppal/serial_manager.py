@@ -367,7 +367,7 @@ def create_virtual_serial_pair() -> tuple[str, str]:
         raise RuntimeError("socat is not installed")
 
     # Create temp directory for PTYs
-    temp_dir = tempfile.mkdtemp(prefix="espal_test_")
+    temp_dir = tempfile.mkdtemp(prefix="esppal_test_")
     master_link = os.path.join(temp_dir, "master")
     slave_link = os.path.join(temp_dir, "slave")
 

@@ -8,9 +8,9 @@ import threading
 import time
 import tempfile
 from unittest.mock import Mock, patch, MagicMock
-from espal.build_manager import DaemonBuildManager, BuildState, BuildResult
-from espal.buffer import RingBuffer
-from espal.serial_manager import SerialManager, PortState
+from esppal.build_manager import DaemonBuildManager, BuildState, BuildResult
+from esppal.buffer import RingBuffer
+from esppal.serial_manager import SerialManager, PortState
 
 
 @pytest.fixture

@@ -36,23 +36,23 @@ Created a comprehensive firmware management module:
 ### 3. Platform-Specific Commands ✓
 
 #### PlatformIO Commands
-- `espal platformio <env> build`
-- `espal platformio <env> upload`
-- `espal platformio <env> run`
-- `espal platformio <env> clean`
-- `espal platformio <env> monitor`
+- `esppal platformio <env> build`
+- `esppal platformio <env> upload`
+- `esppal platformio <env> run`
+- `esppal platformio <env> clean`
+- `esppal platformio <env> monitor`
 
 #### Arduino Commands
-- `espal arduino <board> build`
-- `espal arduino <board> upload`
-- `espal arduino <board> clean`
-- `espal arduino <board> monitor`
+- `esppal arduino <board> build`
+- `esppal arduino <board> upload`
+- `esppal arduino <board> clean`
+- `esppal arduino <board> monitor`
 
 #### ESP-IDF Commands
-- `espal espidf <target> build`
-- `espal espidf <target> flash`
-- `espal espidf <target> clean`
-- `espal espidf <target> monitor`
+- `esppal espidf <target> build`
+- `esppal espidf <target> flash`
+- `esppal espidf <target> clean`
+- `esppal espidf <target> monitor`
 
 ## Key Technical Implementations
 

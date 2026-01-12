@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "esp-pal"
-version = "0.1.0"
+version = "0.1.1"
 description = "ESP32 development tool with daemon-based serial port sharing"
 readme = "README.md"
 license = "MIT"
@@ -42,15 +42,15 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/appositeit/espal"
-Repository = "https://github.com/appositeit/espal"
-Issues = "https://github.com/appositeit/espal/issues"
+Homepage = "https://github.com/appositeit/esppal"
+Repository = "https://github.com/appositeit/esppal"
+Issues = "https://github.com/appositeit/esppal/issues"
 
 [project.scripts]
-espal = "espal.espal:main"
+esppal = "esppal.esppal:main"
 
 [tool.setuptools.packages.find]
-include = ["espal*"]
+include = ["esppal*"]
 
 [tool.black]
 line-length = 100

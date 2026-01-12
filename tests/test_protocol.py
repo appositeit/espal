@@ -5,7 +5,7 @@ Tests for the IPC protocol implementation.
 import pytest
 import base64
 import json
-from espal.protocol import (
+from esppal.protocol import (
     SubscribeCommand, BuildCommand, UploadCommand, StatusCommand,
     ShutdownCommand, UnsubscribeCommand,
     DataMessage, MarkerMessage, StatusMessage, ErrorMessage,

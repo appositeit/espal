@@ -5,7 +5,7 @@ Tests for the ring buffer implementation.
 import pytest
 import threading
 import time
-from espal.buffer import BufferEntry, RingBuffer, BufferReader
+from esppal.buffer import BufferEntry, RingBuffer, BufferReader
 
 
 class TestBufferEntry:

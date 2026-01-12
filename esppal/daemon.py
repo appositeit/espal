@@ -427,7 +427,7 @@ class ESPalDaemon:
 
 
 def main() -> int:
-    """Main entry point for espal-daemon command."""
+    """Main entry point for esppal-daemon command."""
     parser = argparse.ArgumentParser(
         description="ESPal daemon for ESP32 serial port management"
     )

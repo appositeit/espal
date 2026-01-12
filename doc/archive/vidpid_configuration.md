@@ -13,7 +13,7 @@ ESPal can automatically detect ESP32 devices using USB Vendor ID (VID) and Produ
 
 ```bash
 # Interactive discovery
-espal discover
+esppal discover
 
 # Follow the prompts:
 # 1. Disconnect your ESP32 device
@@ -39,8 +39,8 @@ upload_vidpid = 10c4:ea60  # Replace with your VID:PID
 ESPal will now automatically find your device:
 
 ```bash
-espal monitor  # Auto-finds device by VID:PID from config
-espal upload   # Always uploads to the correct device
+esppal monitor  # Auto-finds device by VID:PID from config
+esppal upload   # Always uploads to the correct device
 ```
 
 ## Configuration Formats
@@ -101,13 +101,13 @@ Work with each device independently:
 
 ```bash
 # Terminal 1: Monitor main board
-espal platformio main_board monitor
+esppal platformio main_board monitor
 
 # Terminal 2: Upload to debug board
-espal platformio debug_board upload
+esppal platformio debug_board upload
 
 # Terminal 3: Monitor test board
-espal platformio test_board monitor
+esppal platformio test_board monitor
 ```
 
 ## Command-Line Override
@@ -116,13 +116,13 @@ You can override the configured VID/PID from the command line:
 
 ```bash
 # Use specific VID:PID
-espal --vidpid 10c4:ea60 monitor
+esppal --vidpid 10c4:ea60 monitor
 
 # Separate VID and PID
-espal --vid 10c4 --pid ea60 upload
+esppal --vid 10c4 --pid ea60 upload
 
 # Still works with device path
-espal -d /dev/ttyUSB0 monitor
+esppal -d /dev/ttyUSB0 monitor
 ```
 
 ## Device Detection Priority
@@ -131,12 +131,12 @@ ESPal uses this priority order when detecting devices:
 
 1. **Command-line device path** (`--device` or `-d`)
    ```bash
-   espal -d /dev/ttyUSB0 monitor
+   esppal -d /dev/ttyUSB0 monitor
    ```
 
 2. **Command-line VID/PID** (`--vidpid` or `--vid`/`--pid`)
    ```bash
-   espal --vidpid 10c4:ea60 monitor
+   esppal --vidpid 10c4:ea60 monitor
    ```
 
 3. **Config VID/PID** (from `platformio.ini`)
@@ -156,7 +156,7 @@ ESPal uses this priority order when detecting devices:
 ### Method 1: ESPal Discover (Easiest)
 
 ```bash
-espal discover
+esppal discover
 ```
 
 This interactive tool guides you through:
@@ -167,7 +167,7 @@ This interactive tool guides you through:
 ### Method 2: ESPal List
 
 ```bash
-espal list
+esppal list
 ```
 
 Shows all connected ESP32 devices with their details.
@@ -198,13 +198,13 @@ Prompts you to plug in the device and shows the VID:PID.
 
 ```bash
 # Check if device is connected
-espal list
+esppal list
 
 # Check USB connection
 lsusb
 
 # Try discovery
-espal discover
+esppal discover
 ```
 
 ### Wrong Device Selected
@@ -218,10 +218,10 @@ If you have multiple devices with the same VID:PID:
 
 ```bash
 # Verify the VID/PID is correct
-espal list
+esppal list
 
 # Try command-line override
-espal --vidpid YOUR:VIDPID monitor
+esppal --vidpid YOUR:VIDPID monitor
 
 # Check platformio.ini syntax
 cat platformio.ini | grep vidpid
@@ -239,7 +239,7 @@ cat platformio.ini | grep vidpid
    upload_vidpid = 10c4:ea60  # CP2102 chip on main development board
    ```
 
-3. **Use `espal discover` for new devices**
+3. **Use `esppal discover` for new devices**
    - Quick and accurate
    - No manual VID/PID lookup needed
 
@@ -247,7 +247,7 @@ cat platformio.ini | grep vidpid
    - Note which board has which VID:PID
    - Helps when boards are disconnected
 
-5. **Test with `espal list`**
+5. **Test with `esppal list`**
    - Verify detection before uploading
    - Confirms correct device is selected
 
@@ -262,7 +262,7 @@ Share this in your project README:
 
 This project uses VID/PID device detection.
 
-1. Run `espal discover` to find your device's VID/PID
+1. Run `esppal discover` to find your device's VID/PID
 2. Update `platformio.ini` with your VID:PID
 3. Don't commit personal device paths to version control
 ```
@@ -273,8 +273,8 @@ For automated testing with specific hardware:
 
 ```bash
 # Dockerfile or CI script
-espal --vidpid 10c4:ea60 build
-espal --vidpid 10c4:ea60 upload
+esppal --vidpid 10c4:ea60 build
+esppal --vidpid 10c4:ea60 upload
 ```
 
 ### Device Aliases
@@ -283,12 +283,12 @@ Create shell aliases for common devices:
 
 ```bash
 # Add to ~/.bashrc
-alias espal-main='espal --vidpid 10c4:ea60'
-alias espal-debug='espal --vidpid 1a86:7523'
+alias esppal-main='esppal --vidpid 10c4:ea60'
+alias esppal-debug='esppal --vidpid 1a86:7523'
 
 # Usage
-espal-main monitor
-espal-debug upload
+esppal-main monitor
+esppal-debug upload
 ```
 
 ## Summary
@@ -297,5 +297,5 @@ VID/PID configuration makes ESPal more reliable and flexible:
 - ✅ No more guessing which `/dev/ttyUSBx` to use
 - ✅ Works reliably with multiple devices
 - ✅ Configuration survives device reconnections
-- ✅ Easy discovery with `espal discover`
+- ✅ Easy discovery with `esppal discover`
 - ✅ Team-friendly configuration sharing

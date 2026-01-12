@@ -9,7 +9,7 @@ from setuptools import setup, find_packages
 import os
 
 # Read the package version from __init__.py
-with open(os.path.join('espal', '__init__.py'), 'r') as f:
+with open(os.path.join('esppal', '__init__.py'), 'r') as f:
     for line in f:
         if line.startswith('__version__'):
             version = line.split('=')[1].strip().strip("'\"")
@@ -20,14 +20,14 @@ with open('README.md', 'r') as f:
     long_description = f.read()
 
 setup(
-    name='espal',
+    name='esppal',
     version=version,
     description='ESP32 Development Collaboration Tool',
     long_description=long_description,
     long_description_content_type='text/markdown',
     author='ESPal Developers',
     author_email='your-email@example.com',
-    url='https://github.com/yourusername/espal',
+    url='https://github.com/yourusername/esppal',
     packages=find_packages(),
     install_requires=[
         'pyserial>=3.5',
@@ -35,7 +35,7 @@ setup(
     ],
     entry_points={
         'console_scripts': [
-            'espal=espal.espal:main',
+            'esppal=esppal.esppal:main',
         ],
     },
     classifiers=[

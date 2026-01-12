@@ -31,7 +31,7 @@ htmlcov/
 .mypy_cache/
 
 # Virtual environments
-espal-env/
+esppal-env/
 venv/
 env/
 .venv/

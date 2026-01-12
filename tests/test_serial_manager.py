@@ -6,8 +6,8 @@ import pytest
 import threading
 import time
 from unittest.mock import Mock, patch, MagicMock
-from espal.serial_manager import SerialManager, PortState
-from espal.buffer import RingBuffer
+from esppal.serial_manager import SerialManager, PortState
+from esppal.buffer import RingBuffer
 
 
 @pytest.fixture
@@ -19,14 +19,14 @@ def buffer():
 @pytest.fixture
 def mock_serial():
     """Create a mock serial module."""
-    with patch("espal.serial_manager.serial") as mock:
+    with patch("esppal.serial_manager.serial") as mock:
         yield mock
 
 
 @pytest.fixture
 def mock_detector():
     """Create a mock device detector."""
-    with patch("espal.serial_manager.DeviceDetector") as mock:
+    with patch("esppal.serial_manager.DeviceDetector") as mock:
         detector = Mock()
         detector.find_device.return_value = "/dev/ttyUSB0"
         detector.start_monitoring = Mock()
@@ -40,14 +40,14 @@ class TestSerialManagerBasics:
 
     def test_initial_state(self, buffer):
         """Manager starts in disconnected state."""
-        with patch("espal.serial_manager.DeviceDetector"):
+        with patch("esppal.serial_manager.DeviceDetector"):
             manager = SerialManager(buffer)
             assert manager.state == PortState.DISCONNECTED
             assert manager.device_path is None
 
     def test_baudrate_property(self, buffer):
         """Baudrate can be get/set."""
-        with patch("espal.serial_manager.DeviceDetector"):
+        with patch("esppal.serial_manager.DeviceDetector"):
             manager = SerialManager(buffer, baudrate=9600)
             assert manager.baudrate == 9600
 
@@ -173,7 +173,7 @@ class TestPortReleaseReclaim:
 
     def test_release_when_disconnected(self, buffer):
         """Release succeeds when already disconnected."""
-        with patch("espal.serial_manager.DeviceDetector") as mock:
+        with patch("esppal.serial_manager.DeviceDetector") as mock:
             detector = Mock()
             detector.find_device.return_value = None
             detector.start_monitoring = Mock()
@@ -328,7 +328,7 @@ class TestWaitForDevice:
 
     def test_wait_timeout(self, buffer):
         """Wait times out when device not found."""
-        with patch("espal.serial_manager.DeviceDetector") as mock:
+        with patch("esppal.serial_manager.DeviceDetector") as mock:
             detector = Mock()
             detector.find_device.return_value = None
             detector.start_monitoring = Mock()
@@ -355,7 +355,7 @@ class TestVidPidConfiguration:
 
     def test_vidpid_passed_to_detector(self, buffer, mock_serial):
         """VID/PID is passed to device detector."""
-        with patch("espal.serial_manager.DeviceDetector") as mock:
+        with patch("esppal.serial_manager.DeviceDetector") as mock:
             detector = Mock()
             detector.find_device.return_value = None
             detector.start_monitoring = Mock()

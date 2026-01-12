@@ -41,8 +41,8 @@ pip install esp-pal
 ### From source
 
 ```bash
-git clone https://github.com/appositeit/espal.git
-cd espal
+git clone https://github.com/appositeit/esppal.git
+cd esppal
 pip install -e .
 ```
 
@@ -55,19 +55,19 @@ pip install -e .
 
 ```bash
 # List available ESP32 devices
-espal list
+esppal list
 
 # Start monitoring (daemon starts automatically)
-espal monitor
+esppal monitor
 
 # Build and upload (daemon releases port automatically)
-espal run
+esppal run
 
 # Check daemon status
-espal status
+esppal status
 
 # Stop daemon
-espal daemon stop
+esppal daemon stop
 ```
 
 ## Usage
@@ -76,79 +76,79 @@ espal daemon stop
 
 ```bash
 # Live monitoring (default)
-espal monitor
+esppal monitor
 
 # Monitor from last upload marker
-espal monitor --since-upload
+esppal monitor --since-upload
 
 # Start with last N lines from buffer
-espal monitor --tail 100
+esppal monitor --tail 100
 
 # Replay buffer and exit (no live monitoring)
-espal monitor --replay
+esppal monitor --replay
 
 # Use legacy direct serial mode (no daemon)
-espal monitor --legacy
+esppal monitor --legacy
 ```
 
 ### Build Commands
 
 ```bash
 # Build project
-espal build
+esppal build
 
 # Upload firmware
-espal upload
+esppal upload
 
 # Build and upload
-espal run
+esppal run
 
 # Clean project
-espal clean
+esppal clean
 ```
 
 ### Daemon Commands
 
 ```bash
 # Show daemon status
-espal status
+esppal status
 
 # Stop the daemon
-espal daemon stop
+esppal daemon stop
 ```
 
 ### Device Selection
 
 ```bash
 # Specify device manually
-espal -d /dev/ttyUSB0 monitor
+esppal -d /dev/ttyUSB0 monitor
 
 # Set baudrate
-espal -b 115200 monitor
+esppal -b 115200 monitor
 
 # Specify project directory
-espal -p /path/to/project build
+esppal -p /path/to/project build
 
 # Use USB VID:PID for device detection
-espal --vidpid 10c4:ea60 monitor
+esppal --vidpid 10c4:ea60 monitor
 
 # Or separate VID and PID
-espal --vid 10c4 --pid ea60 monitor
+esppal --vid 10c4 --pid ea60 monitor
 ```
 
 ### Build System Integration
 
 ```bash
 # PlatformIO
-espal platformio esp32dev build
-espal platformio esp32dev upload
+esppal platformio esp32dev build
+esppal platformio esp32dev upload
 
 # Arduino CLI
-espal arduino esp32:esp32:esp32doit-devkit-v1 build
+esppal arduino esp32:esp32:esp32doit-devkit-v1 build
 
 # ESP-IDF
-espal espidf build
-espal espidf flash
+esppal espidf build
+esppal espidf flash
 ```
 
 ## Configuration
@@ -178,10 +178,10 @@ upload_vidpid = 10c4:ea60
 
 ```bash
 # Interactive discovery (recommended)
-espal discover
+esppal discover
 
 # List devices with details
-espal list
+esppal list
 ```
 
 ## Architecture
@@ -191,7 +191,7 @@ ESPal uses a daemon-client architecture:
 ```
 ┌─────────────┐     ┌─────────────┐
 │   Client    │────▶│   Daemon    │────▶ Serial Port
-│  (espal)    │     │  (espal.d)  │
+│  (esppal)    │     │  (esppal.d)  │
 └─────────────┘     └─────────────┘
                           │
 ┌─────────────┐           │

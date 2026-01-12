@@ -9,9 +9,9 @@ import time
 import tempfile
 import os
 import json
-from espal.ipc import IPCServer, ClientSession
-from espal.buffer import RingBuffer
-from espal.protocol import (
+from esppal.ipc import IPCServer, ClientSession
+from esppal.buffer import RingBuffer
+from esppal.protocol import (
     serialize, parse_json_line, parse_response,
     SubscribeCommand, StatusCommand, ShutdownCommand,
     SubscribedMessage, ErrorMessage, DataMessage, MarkerMessage,
@@ -421,7 +421,7 @@ class TestCommandHandlers:
         server = IPCServer(temp_socket_path, buffer)
 
         def status_handler(session, cmd):
-            from espal.protocol import StatusMessage
+            from esppal.protocol import StatusMessage
             return StatusMessage(
                 port="/dev/ttyUSB0",
                 port_state="connected",

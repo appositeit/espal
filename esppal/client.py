@@ -130,7 +130,7 @@ class ESPalClient:
         logger.info("Spawning daemon...")
 
         # Build command
-        cmd = [sys.executable, "-m", "espal.daemon"]
+        cmd = [sys.executable, "-m", "esppal.daemon"]
 
         if self._vid:
             cmd.extend(["--vid", self._vid])

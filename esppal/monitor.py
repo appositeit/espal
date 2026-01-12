@@ -421,7 +421,7 @@ if __name__ == "__main__":
     
     if not args.port:
         # Try to find a serial port
-        from espal.device import DeviceDetector
+        from esppal.device import DeviceDetector
         detector = DeviceDetector()
         port = detector.find_device()
         if not port:

@@ -15,7 +15,7 @@ import threading
 # Add the project directory to the path so we can import the module
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from espal.builder import CommandRunner, BuildRunner
+from esppal.builder import CommandRunner, BuildRunner
 
 
 class TestCommandRunner(unittest.TestCase):

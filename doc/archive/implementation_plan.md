@@ -47,9 +47,9 @@ elif cmd_type == 'clean':
 ## Phase 4: Build System Commands
 
 ### Add Missing Commands
-- `espal platformio <env> <command>`
-- `espal arduino <board> <command>`  
-- `espal espidf <command>`
+- `esppal platformio <env> <command>`
+- `esppal arduino <board> <command>`  
+- `esppal espidf <command>`
 
 ### Implementation Notes
 - Pass through to respective build systems

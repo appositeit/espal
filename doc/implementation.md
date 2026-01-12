@@ -10,7 +10,7 @@ This document tracks the implementation of the ESPal daemon architecture. Each p
 
 ### 1.1 Ring Buffer Implementation
 
-**File:** `espal/buffer.py`
+**File:** `esppal/buffer.py`
 
 **Deliverables:**
 - [ ] `BufferEntry` dataclass with timestamp, source, data, marker fields
@@ -43,7 +43,7 @@ This document tracks the implementation of the ESPal daemon architecture. Each p
 
 ### 1.2 IPC Protocol
 
-**File:** `espal/protocol.py`
+**File:** `esppal/protocol.py`
 
 **Deliverables:**
 - [ ] Message dataclasses for all client->server commands
@@ -90,7 +90,7 @@ Server -> Client:
 
 ### 1.3 IPC Server
 
-**File:** `espal/ipc.py`
+**File:** `esppal/ipc.py`
 
 **Deliverables:**
 - [ ] Unix domain socket server
@@ -122,7 +122,7 @@ Server -> Client:
 
 ### 1.4 Daemon Skeleton
 
-**File:** `espal/daemon.py`
+**File:** `esppal/daemon.py`
 
 **Deliverables:**
 - [ ] Daemon main loop integrating buffer + IPC server
@@ -130,7 +130,7 @@ Server -> Client:
 - [ ] Signal handling (SIGTERM, SIGINT for graceful shutdown)
 - [ ] Idle timeout tracking (30 min default, configurable)
 - [ ] Logging to file and/or syslog
-- [ ] Command-line entry point `espal-daemon`
+- [ ] Command-line entry point `esppal-daemon`
 
 **Acceptance Criteria:**
 - Daemon starts, creates PID file and socket
@@ -154,7 +154,7 @@ Server -> Client:
 
 ### 2.1 Serial Reader Component
 
-**File:** `espal/serial_manager.py`
+**File:** `esppal/serial_manager.py`
 
 **Deliverables:**
 - [ ] Continuous serial reading in background thread
@@ -186,7 +186,7 @@ Server -> Client:
 
 ### 2.2 Client Subscription Modes
 
-**File:** Updates to `espal/ipc.py` and `espal/daemon.py`
+**File:** Updates to `esppal/ipc.py` and `esppal/daemon.py`
 
 **Deliverables:**
 - [ ] `live` mode: Stream from current buffer position
@@ -217,7 +217,7 @@ Server -> Client:
 
 ### 3.1 Build Manager
 
-**File:** `espal/build_manager.py`
+**File:** `esppal/build_manager.py`
 
 **Deliverables:**
 - [ ] Execute build commands via subprocess
@@ -249,7 +249,7 @@ Server -> Client:
 
 ### 3.2 Build Commands via IPC
 
-**File:** Updates to `espal/ipc.py`, `espal/daemon.py`
+**File:** Updates to `esppal/ipc.py`, `esppal/daemon.py`
 
 **Deliverables:**
 - [ ] `build` command triggers Build Manager
@@ -277,7 +277,7 @@ Server -> Client:
 
 ### 4.1 Thin Client Implementation
 
-**File:** `espal/client.py`
+**File:** `esppal/client.py`
 
 **Deliverables:**
 - [ ] Connect to daemon via Unix socket
@@ -288,7 +288,7 @@ Server -> Client:
 - [ ] Graceful disconnect
 
 **Acceptance Criteria:**
-- `espal monitor` connects to daemon
+- `esppal monitor` connects to daemon
 - Daemon auto-started if not running
 - Data displayed in real-time
 - Interactive commands work
@@ -306,15 +306,15 @@ Server -> Client:
 
 ### 4.2 CLI Argument Updates
 
-**File:** Updates to `espal/espal.py`
+**File:** Updates to `esppal/esppal.py`
 
 **Deliverables:**
 - [x] `--since-upload` flag for monitor
 - [x] `--since-release` flag for monitor
 - [x] `--tail N` flag for monitor
 - [x] `--replay` flag (no live, exit after buffer)
-- [x] `espal status` command
-- [x] `espal daemon stop` command
+- [x] `esppal status` command
+- [x] `esppal daemon stop` command
 - [x] Backward compatibility with existing commands (--legacy flag)
 
 **Acceptance Criteria:**
@@ -337,10 +337,10 @@ Server -> Client:
 
 ### 5.1 Configuration
 
-**File:** `espal/config.py`
+**File:** `esppal/config.py`
 
 **Deliverables:**
-- [ ] Load config from `~/.config/espal/config.yaml`
+- [ ] Load config from `~/.config/esppal/config.yaml`
 - [ ] Buffer size configuration
 - [ ] Idle timeout configuration
 - [ ] Default baudrate
@@ -390,7 +390,7 @@ End-to-end tests with mock serial device:
 
 Run coverage report:
 ```bash
-pytest --cov=espal --cov-report=html --cov-fail-under=80
+pytest --cov=esppal --cov-report=html --cov-fail-under=80
 ```
 
 **Coverage by module:**

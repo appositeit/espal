@@ -11,26 +11,26 @@ import tempfile
 import threading
 from unittest.mock import Mock, patch, MagicMock
 
-from espal.daemon import ESPalDaemon
-from espal.client import ESPalClient, DaemonNotRunning
-from espal.config import DaemonConfig
-from espal.buffer import RingBuffer
-from espal.protocol import DataMessage, MarkerMessage, StatusMessage
+from esppal.daemon import ESPalDaemon
+from esppal.client import ESPalClient, DaemonNotRunning
+from esppal.config import DaemonConfig
+from esppal.buffer import RingBuffer
+from esppal.protocol import DataMessage, MarkerMessage, StatusMessage
 
 
 @pytest.fixture
 def temp_paths():
     """Create temporary socket and PID paths."""
     with tempfile.TemporaryDirectory() as tmpdir:
-        socket_path = os.path.join(tmpdir, "espal.sock")
-        pid_path = os.path.join(tmpdir, "espal.pid")
+        socket_path = os.path.join(tmpdir, "esppal.sock")
+        pid_path = os.path.join(tmpdir, "esppal.pid")
         yield socket_path, pid_path
 
 
 @pytest.fixture
 def mock_serial():
     """Create a mock serial port."""
-    with patch('espal.serial_manager.serial.Serial') as mock:
+    with patch('esppal.serial_manager.serial.Serial') as mock:
         port = MagicMock()
         port.is_open = True
         port.read.return_value = b""
@@ -61,8 +61,8 @@ class TestDaemonClientIntegration:
         """Client can connect to running daemon."""
         socket_path, pid_path = temp_paths
 
-        with patch('espal.config.get_socket_path', return_value=socket_path):
-            with patch('espal.config.get_pid_path', return_value=pid_path):
+        with patch('esppal.config.get_socket_path', return_value=socket_path):
+            with patch('esppal.config.get_pid_path', return_value=pid_path):
                 config = DaemonConfig(
                     buffer_size_bytes=1024 * 1024,
                     idle_timeout_seconds=300
@@ -96,8 +96,8 @@ class TestDaemonClientIntegration:
         """Client can retrieve daemon status."""
         socket_path, pid_path = temp_paths
 
-        with patch('espal.config.get_socket_path', return_value=socket_path):
-            with patch('espal.config.get_pid_path', return_value=pid_path):
+        with patch('esppal.config.get_socket_path', return_value=socket_path):
+            with patch('esppal.config.get_pid_path', return_value=pid_path):
                 config = DaemonConfig()
                 daemon = ESPalDaemon(config)
                 daemon._socket_path = socket_path
@@ -126,8 +126,8 @@ class TestDaemonClientIntegration:
         """Client can shut down daemon."""
         socket_path, pid_path = temp_paths
 
-        with patch('espal.config.get_socket_path', return_value=socket_path):
-            with patch('espal.config.get_pid_path', return_value=pid_path):
+        with patch('esppal.config.get_socket_path', return_value=socket_path):
+            with patch('esppal.config.get_pid_path', return_value=pid_path):
                 config = DaemonConfig()
                 daemon = ESPalDaemon(config)
                 daemon._socket_path = socket_path
@@ -161,8 +161,8 @@ class TestBufferDataFlow:
         """Data added to daemon buffer is accessible."""
         socket_path, pid_path = temp_paths
 
-        with patch('espal.config.get_socket_path', return_value=socket_path):
-            with patch('espal.config.get_pid_path', return_value=pid_path):
+        with patch('esppal.config.get_socket_path', return_value=socket_path):
+            with patch('esppal.config.get_pid_path', return_value=pid_path):
                 config = DaemonConfig()
                 daemon = ESPalDaemon(config)
                 daemon._socket_path = socket_path
@@ -186,8 +186,8 @@ class TestBufferDataFlow:
         """Markers are added to buffer."""
         socket_path, pid_path = temp_paths
 
-        with patch('espal.config.get_socket_path', return_value=socket_path):
-            with patch('espal.config.get_pid_path', return_value=pid_path):
+        with patch('esppal.config.get_socket_path', return_value=socket_path):
+            with patch('esppal.config.get_pid_path', return_value=pid_path):
                 config = DaemonConfig()
                 daemon = ESPalDaemon(config)
                 daemon._socket_path = socket_path
@@ -215,8 +215,8 @@ class TestMultipleClients:
         """Multiple clients can connect to daemon."""
         socket_path, pid_path = temp_paths
 
-        with patch('espal.config.get_socket_path', return_value=socket_path):
-            with patch('espal.config.get_pid_path', return_value=pid_path):
+        with patch('esppal.config.get_socket_path', return_value=socket_path):
+            with patch('esppal.config.get_pid_path', return_value=pid_path):
                 config = DaemonConfig()
                 daemon = ESPalDaemon(config)
                 daemon._socket_path = socket_path
@@ -255,8 +255,8 @@ class TestMultipleClients:
         """Client disconnect updates client count."""
         socket_path, pid_path = temp_paths
 
-        with patch('espal.config.get_socket_path', return_value=socket_path):
-            with patch('espal.config.get_pid_path', return_value=pid_path):
+        with patch('esppal.config.get_socket_path', return_value=socket_path):
+            with patch('esppal.config.get_pid_path', return_value=pid_path):
                 config = DaemonConfig()
                 daemon = ESPalDaemon(config)
                 daemon._socket_path = socket_path
@@ -326,8 +326,8 @@ class TestDaemonDuplicatePrevention:
         """Second daemon instance fails to start."""
         socket_path, pid_path = temp_paths
 
-        with patch('espal.config.get_socket_path', return_value=socket_path):
-            with patch('espal.config.get_pid_path', return_value=pid_path):
+        with patch('esppal.config.get_socket_path', return_value=socket_path):
+            with patch('esppal.config.get_pid_path', return_value=pid_path):
                 config = DaemonConfig()
                 daemon1 = ESPalDaemon(config)
                 daemon1._socket_path = socket_path

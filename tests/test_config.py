@@ -6,7 +6,7 @@ import pytest
 import os
 import tempfile
 from pathlib import Path
-from espal.config import (
+from esppal.config import (
     DaemonConfig, load_config, load_user_config, save_user_config,
     get_socket_path, get_pid_path, parse_vidpid, get_config_path,
     DEFAULT_BUFFER_SIZE_MB, DEFAULT_IDLE_TIMEOUT_MINUTES, DEFAULT_BAUDRATE
@@ -136,19 +136,19 @@ class TestSocketPaths:
     def test_socket_path_with_vidpid(self):
         """Socket path includes VID:PID."""
         path = get_socket_path(vid="10c4", pid="ea60")
-        assert path == "/tmp/espal-10c4:ea60.sock"
+        assert path == "/tmp/esppal-10c4:ea60.sock"
 
     def test_socket_path_with_device(self):
         """Socket path uses device hash as fallback."""
         path = get_socket_path(device="/dev/ttyUSB0")
-        assert path.startswith("/tmp/espal-")
+        assert path.startswith("/tmp/esppal-")
         assert path.endswith(".sock")
         assert "10c4" not in path  # Not a VID:PID format
 
     def test_socket_path_default(self):
         """Default socket path when no identifiers."""
         path = get_socket_path()
-        assert path == "/tmp/espal-default.sock"
+        assert path == "/tmp/esppal-default.sock"
 
     def test_pid_path_matches_socket(self):
         """PID path derived from socket path."""
@@ -156,7 +156,7 @@ class TestSocketPaths:
         pid_path = get_pid_path(vid="10c4", pid="ea60")
 
         assert pid_path == socket_path.replace(".sock", ".pid")
-        assert pid_path == "/tmp/espal-10c4:ea60.pid"
+        assert pid_path == "/tmp/esppal-10c4:ea60.pid"
 
 
 class TestUserConfig:
@@ -165,7 +165,7 @@ class TestUserConfig:
     def test_save_and_load_config(self, monkeypatch, tmp_path):
         """Save and load user config."""
         # Use temp directory for config
-        config_dir = tmp_path / ".config" / "espal"
+        config_dir = tmp_path / ".config" / "esppal"
         monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / ".config"))
 
         # Save config
@@ -189,7 +189,7 @@ class TestUserConfig:
 
     def test_invalid_yaml_config(self, monkeypatch, tmp_path):
         """Invalid YAML returns empty dict."""
-        config_dir = tmp_path / ".config" / "espal"
+        config_dir = tmp_path / ".config" / "esppal"
         config_dir.mkdir(parents=True)
         config_file = config_dir / "config.yaml"
         config_file.write_text("invalid: yaml: content: [")

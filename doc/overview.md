@@ -53,8 +53,8 @@ ESPal will adopt a client/server architecture where a persistent daemon owns the
 │  ┌───────────────────────────────────────────────────────┐ │
 │  │              IPC Server                                │ │
 │  │                                                        │ │
-│  │  Unix socket: /tmp/espal-{vid}:{pid}.sock             │ │
-│  │  Or: /tmp/espal-{device_hash}.sock                    │ │
+│  │  Unix socket: /tmp/esppal-{vid}:{pid}.sock             │ │
+│  │  Or: /tmp/esppal-{device_hash}.sock                    │ │
 │  └───────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────┘
          │                    │                    │
@@ -135,28 +135,28 @@ Unix domain socket server accepting JSON commands:
 - **Auto-spawn**: First client starts daemon if not running
 - **Auto-shutdown**: Daemon exits after 30 minutes of no connected clients
 - **One per device**: Each VID:PID combination gets its own daemon instance
-- **PID file**: `/tmp/espal-{vid}:{pid}.pid` for process management
+- **PID file**: `/tmp/esppal-{vid}:{pid}.pid` for process management
 
 ## Client Modes
 
 ```bash
 # Live streaming (default) - real-time from current position
-espal monitor
+esppal monitor
 
 # Since last upload - replay buffer from upload_complete marker, then live
-espal monitor --since-upload
+esppal monitor --since-upload
 
 # Since port release - replay from when port was last released
-espal monitor --since-release
+esppal monitor --since-release
 
 # Tail mode - last N lines then live
-espal monitor --tail 100
+esppal monitor --tail 100
 
 # Replay only (no live, for scripts/analysis)
-espal monitor --replay --since-upload
+esppal monitor --replay --since-upload
 
 # Status check
-espal status
+esppal status
 ```
 
 ## Serial Port Handoff Sequence
@@ -189,7 +189,7 @@ Daemon reading serial ───────────┘
 
 ## Configuration
 
-Settings stored in `~/.config/espal/config.yaml`:
+Settings stored in `~/.config/esppal/config.yaml`:
 
 ```yaml
 daemon:
@@ -206,9 +206,9 @@ Per-project settings remain in `platformio.ini` or equivalent.
 
 | Purpose | Path |
 |---------|------|
-| Daemon socket | `/tmp/espal-{vid}:{pid}.sock` |
-| Daemon PID file | `/tmp/espal-{vid}:{pid}.pid` |
-| User config | `~/.config/espal/config.yaml` |
+| Daemon socket | `/tmp/esppal-{vid}:{pid}.sock` |
+| Daemon PID file | `/tmp/esppal-{vid}:{pid}.pid` |
+| User config | `~/.config/esppal/config.yaml` |
 | Log files | `{project}/logs/` (unchanged) |
 
 ## Benefits

@@ -13,8 +13,8 @@ import tempfile
 import atexit
 
 # Define constants for IPC
-SOCKET_PATH = os.path.join(tempfile.gettempdir(), "espal_socket")
-LOCK_FILE = os.path.join(tempfile.gettempdir(), "espal.lock")
+SOCKET_PATH = os.path.join(tempfile.gettempdir(), "esppal_socket")
+LOCK_FILE = os.path.join(tempfile.gettempdir(), "esppal.lock")
 CMD_TIMEOUT = 30  # Seconds to wait for a command to complete
 
 # Import required modules
@@ -28,8 +28,8 @@ class ESPalServer:
     """
     Server component for handling IPC between ESPal instances
     """
-    def __init__(self, espal_instance):
-        self.espal = espal_instance
+    def __init__(self, esppal_instance):
+        self.esppal = esppal_instance
         self.socket = None
         self.server_thread = None
         self.running = False
@@ -128,11 +128,11 @@ class ESPalServer:
         
         elif cmd_type == 'build':
             # Build the project
-            if self.espal.is_building:
+            if self.esppal.is_building:
                 return {'success': False, 'error': 'A build is already in progress'}
             
             build_args = command.get('args', None)
-            result = self.espal.run_build_command('build', build_args)
+            result = self.esppal.run_build_command('build', build_args)
             
             if result:
                 return {'success': True, 'message': 'Build started', 'cmd_id': 'build'}
@@ -141,11 +141,11 @@ class ESPalServer:
         
         elif cmd_type == 'upload':
             # Upload firmware
-            if self.espal.is_building:
+            if self.esppal.is_building:
                 return {'success': False, 'error': 'A build is already in progress'}
             
             upload_args = command.get('args', None)
-            result = self.espal.run_build_command('upload', upload_args)
+            result = self.esppal.run_build_command('upload', upload_args)
             
             if result:
                 return {'success': True, 'message': 'Upload started', 'cmd_id': 'upload'}
@@ -155,12 +155,12 @@ class ESPalServer:
         elif cmd_type == 'status':
             # Get status information
             status = {
-                'is_building': self.espal.is_building,
-                'is_monitoring': self.espal.is_monitoring,
-                'current_device': self.espal.current_device or '',
-                'reset_pending': self.espal.reset_pending,
-                'project_dir': self.espal.project_dir,
-                'build_system': self.espal.build_system or '',
+                'is_building': self.esppal.is_building,
+                'is_monitoring': self.esppal.is_monitoring,
+                'current_device': self.esppal.current_device or '',
+                'reset_pending': self.esppal.reset_pending,
+                'project_dir': self.esppal.project_dir,
+                'build_system': self.esppal.build_system or '',
                 'pid': os.getpid()
             }
             return {'success': True, 'status': status}

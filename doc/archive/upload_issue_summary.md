@@ -10,7 +10,7 @@
 5. Builder module works in isolation
 
 ### What's Broken ✗
-1. Upload command through espal_cs hangs indefinitely
+1. Upload command through esppal_cs hangs indefinitely
 2. Server gets stuck in "building" state
 3. Builder exit callback not being triggered
 
@@ -47,10 +47,10 @@ The issue appears to be in the client-server communication flow:
 
 Until the upload issue is fixed, use this workflow:
 
-1. Use `espal_cs monitor` for serial monitoring
+1. Use `esppal_cs monitor` for serial monitoring
 2. For uploads, either:
    - Use direct platformio command: `pio run -e esp32dev --target upload`
-   - Or quit espal, upload, then restart monitoring
+   - Or quit esppal, upload, then restart monitoring
 
 ## Next Development Steps
 

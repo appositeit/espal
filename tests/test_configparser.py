@@ -13,7 +13,7 @@ import shutil
 # Add the project directory to the path so we can import the module
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from espal.configparser import (
+from esppal.configparser import (
     PlatformIOConfig, ArduinoConfig, ESPIDFConfig, detect_build_system
 )
 

@@ -10,7 +10,7 @@ Testing of the ESPal project revealed two distinct implementations:
 
 ## Test Environment
 
-- **Project Directory**: `/home/jem/development/espal`
+- **Project Directory**: `/home/jem/development/esppal`
 - **Test ESP32 Project**: `/home/jem/development/esp32_lcd_1.28`
 - **Connected Device**: `/dev/ttyACM0 - USB Single Serial (QinHeng Electronics)`
 - **Python Version**: 3.13.3
@@ -35,7 +35,7 @@ Testing of the ESPal project revealed two distinct implementations:
 | Monitor (New Instance) | ✓ PASS | Works with --force-new flag |
 | Monitor (Client) | ⚠ PARTIAL | Reports "not yet supported" |
 | Build/Upload | ⚠ PARTIAL | Requires project directory context |
-| Logging | ✓ PASS | Enhanced debug logging to /tmp/espal.log |
+| Logging | ✓ PASS | Enhanced debug logging to /tmp/esppal.log |
 | Server Cleanup | ✓ PASS | Proper resource cleanup on exit |
 
 ## Key Findings

@@ -6,102 +6,102 @@
 **Symptom**: Commands fail with "server already running" or similar
 ```bash
 # Check status
-espal status
+esppal status
 
 # If server is stuck, force quit
-espal quit
+esppal quit
 
 # If quit doesn't work, kill processes
-pkill -f espal
+pkill -f esppal
 
 # Start fresh
-espal --force-new monitor
+esppal --force-new monitor
 ```
 
 ### 2. Device Not Found
 **Symptom**: Upload fails, no device detected
 ```bash
 # List available devices
-espal list
+esppal list
 
 # Check device permissions
 ls -la /dev/ttyUSB* /dev/ttyACM*
 
 # Try specific device
-espal -d /dev/ttyACM0 monitor
+esppal -d /dev/ttyACM0 monitor
 ```
 
 ### 3. Build Failures
 **Symptom**: Build command fails
 ```bash
 # Check recent build errors
-tail -n 100 /home/jem/development/espal/ESPal/logs/build/build.log | grep -i error
+tail -n 100 /home/jem/development/esppal/ESPal/logs/build/build.log | grep -i error
 
 # Check system log for details
-tail -n 50 /tmp/espal.log | grep ERROR
+tail -n 50 /tmp/esppal.log | grep ERROR
 
 # Try clean build
-espal clean
-espal build
+esppal clean
+esppal build
 ```
 
 ### 4. Monitor Not Working
 **Symptom**: Monitor command fails or shows no output
 ```bash
 # Check if monitor is already running
-espal status
+esppal status
 
 # Force new monitor instance
-espal --force-new monitor
+esppal --force-new monitor
 
 # Check device connection
-espal list
+esppal list
 ```
 
 ### 5. Client-Server Communication Issues
 **Symptom**: Commands timeout or fail to connect
 ```bash
 # Check socket file
-ls -la /tmp/espal_socket
+ls -la /tmp/esppal_socket
 
 # Check lock file
-ls -la /tmp/espal.lock
+ls -la /tmp/esppal.lock
 
 # Clean up and restart
-rm -f /tmp/espal_socket /tmp/espal.lock
-espal --force-new monitor
+rm -f /tmp/esppal_socket /tmp/esppal.lock
+esppal --force-new monitor
 ```
 
 ## Debug Information Commands
 
 ### Quick Status Check
 ```bash
-espal status
-ps aux | grep espal
+esppal status
+ps aux | grep esppal
 ```
 
 ### Recent Errors
 ```bash
 # System errors
-tail -n 100 /tmp/espal.log | grep -i error
+tail -n 100 /tmp/esppal.log | grep -i error
 
 # Build errors
-tail -n 100 /home/jem/development/espal/ESPal/logs/build/build.log | grep -i error
+tail -n 100 /home/jem/development/esppal/ESPal/logs/build/build.log | grep -i error
 ```
 
 ### Full Debug Info
 ```bash
 # Show all recent logs
-tail -n 50 /tmp/espal.log
+tail -n 50 /tmp/esppal.log
 
 # Show process info
-ps aux | grep espal
+ps aux | grep esppal
 
 # Show socket status
-ls -la /tmp/espal*
+ls -la /tmp/esppal*
 
 # Show device status
-espal list
+esppal list
 ```
 
 ## Recovery Procedures
@@ -109,58 +109,58 @@ espal list
 ### Complete Reset
 ```bash
 # 1. Kill all processes
-pkill -f espal
+pkill -f esppal
 
 # 2. Remove socket and lock files
-rm -f /tmp/espal_socket /tmp/espal.lock
+rm -f /tmp/esppal_socket /tmp/esppal.lock
 
 # 3. Start fresh
 cd /home/jem/development/esp32_lcd_1.28
-espal --force-new monitor
+esppal --force-new monitor
 ```
 
 ### Build System Reset
 ```bash
 # Clean all build artifacts
-espal clean
+esppal clean
 
 # Remove PlatformIO cache (if needed)
 rm -rf .pio
 
 # Rebuild from scratch
-espal build
+esppal build
 ```
 
 ## Best Practices for AI
 
 1. **Always check status first**
    ```bash
-   espal status
+   esppal status
    ```
 
 2. **Use tail for error checking**
    ```bash
-   tail -n 50 /tmp/espal.log | grep -i error
+   tail -n 50 /tmp/esppal.log | grep -i error
    ```
 
 3. **Force new instance when in doubt**
    ```bash
-   espal --force-new monitor
+   esppal --force-new monitor
    ```
 
 4. **Clean build for persistent issues**
    ```bash
-   espal clean
-   espal build
+   esppal clean
+   esppal build
    ```
 
 5. **Monitor specific logs for operations**
    ```bash
    # During build
-   tail -f /home/jem/development/espal/ESPal/logs/build/build.log
+   tail -f /home/jem/development/esppal/ESPal/logs/build/build.log
    
    # During upload
-   tail -f /home/jem/development/espal/ESPal/logs/build/upload.log
+   tail -f /home/jem/development/esppal/ESPal/logs/build/upload.log
    ```
 
 ## Error Patterns to Recognize
@@ -187,4 +187,4 @@ Error: Failed to communicate with ESPal server
 ```
 Device disconnected: /dev/ttyACM0
 ```
-**Solution**: Check physical connection and run `espal list`
+**Solution**: Check physical connection and run `esppal list`

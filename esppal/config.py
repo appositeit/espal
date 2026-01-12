@@ -3,7 +3,7 @@ Configuration for ESPal daemon.
 
 Handles loading configuration from:
 1. Default values
-2. User config file (~/.config/espal/config.yaml)
+2. User config file (~/.config/esppal/config.yaml)
 3. Project config (platformio.ini, etc.)
 4. Command-line arguments
 """
@@ -67,7 +67,7 @@ class DaemonConfig:
 def get_config_path() -> Path:
     """Get the user config file path."""
     xdg_config = os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config"))
-    return Path(xdg_config) / "espal" / "config.yaml"
+    return Path(xdg_config) / "esppal" / "config.yaml"
 
 
 def load_user_config() -> dict:
@@ -199,14 +199,14 @@ def get_socket_path(vid: Optional[str] = None, pid: Optional[str] = None,
         Socket path string
     """
     if vid and pid:
-        return f"/tmp/espal-{vid}:{pid}.sock"
+        return f"/tmp/esppal-{vid}:{pid}.sock"
     elif device:
         # Hash the device path for a stable name
         import hashlib
         device_hash = hashlib.md5(device.encode()).hexdigest()[:12]
-        return f"/tmp/espal-{device_hash}.sock"
+        return f"/tmp/esppal-{device_hash}.sock"
     else:
-        return "/tmp/espal-default.sock"
+        return "/tmp/esppal-default.sock"
 
 
 def get_pid_path(vid: Optional[str] = None, pid: Optional[str] = None,

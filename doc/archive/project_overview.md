@@ -91,7 +91,7 @@ Areas for enhancement:
 ## Project Structure
 
 ```
-/home/jem/development/espal/
+/home/jem/development/esppal/
 ├── doc/
 │   ├── project_overview.md
 │   ├── progress/

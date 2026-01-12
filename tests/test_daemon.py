@@ -9,9 +9,9 @@ import threading
 import time
 import tempfile
 import signal
-from espal.daemon import ESPalDaemon
-from espal.config import DaemonConfig, get_socket_path, get_pid_path
-from espal.protocol import (
+from esppal.daemon import ESPalDaemon
+from esppal.config import DaemonConfig, get_socket_path, get_pid_path
+from esppal.protocol import (
     serialize, parse_json_line, MessageFramer,
     StatusCommand, ShutdownCommand
 )
@@ -54,9 +54,9 @@ def daemon(config, temp_paths, monkeypatch):
     socket_path, pid_path = temp_paths
 
     # Monkey-patch the path functions to use temp paths
-    monkeypatch.setattr("espal.daemon.get_socket_path",
+    monkeypatch.setattr("esppal.daemon.get_socket_path",
                         lambda *args, **kwargs: socket_path)
-    monkeypatch.setattr("espal.daemon.get_pid_path",
+    monkeypatch.setattr("esppal.daemon.get_pid_path",
                         lambda *args, **kwargs: pid_path)
 
     d = ESPalDaemon(config)
@@ -147,9 +147,9 @@ class TestDaemonLifecycle:
         """Second daemon fails to start."""
         socket_path, pid_path = temp_paths
 
-        monkeypatch.setattr("espal.daemon.get_socket_path",
+        monkeypatch.setattr("esppal.daemon.get_socket_path",
                             lambda *args, **kwargs: socket_path)
-        monkeypatch.setattr("espal.daemon.get_pid_path",
+        monkeypatch.setattr("esppal.daemon.get_pid_path",
                             lambda *args, **kwargs: pid_path)
 
         daemon1 = ESPalDaemon(config)
@@ -208,9 +208,9 @@ class TestIdleTimeout:
         """Daemon detects when idle timeout exceeded."""
         socket_path, pid_path = temp_paths
 
-        monkeypatch.setattr("espal.daemon.get_socket_path",
+        monkeypatch.setattr("esppal.daemon.get_socket_path",
                             lambda *args, **kwargs: socket_path)
-        monkeypatch.setattr("espal.daemon.get_pid_path",
+        monkeypatch.setattr("esppal.daemon.get_pid_path",
                             lambda *args, **kwargs: pid_path)
 
         # Use very short timeout

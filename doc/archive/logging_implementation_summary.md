@@ -3,8 +3,8 @@
 ## What We've Implemented
 
 1. **Comprehensive Logging System**
-   - Added Python logging module throughout espal
-   - Logs to both console and file (`/tmp/espal.log`)
+   - Added Python logging module throughout esppal
+   - Logs to both console and file (`/tmp/esppal.log`)
    - Timestamp and component information for all log entries
    - Debug, info, warning, and error level logging
 
@@ -18,7 +18,7 @@
    - Error stack traces
 
 3. **Log Files Created**
-   - Main log: `/tmp/espal.log`
+   - Main log: `/tmp/esppal.log`
    - Build logs: `logs/build/`
    - Monitor logs: `logs/monitor/`
    - Symlinks to latest logs
@@ -68,7 +68,7 @@ When a device is connected, the logs will help us:
 
 To monitor logs in real-time:
 ```bash
-tail -f /tmp/espal.log
+tail -f /tmp/esppal.log
 ```
 
 To check upload logs:

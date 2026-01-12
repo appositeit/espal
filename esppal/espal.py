@@ -63,7 +63,7 @@ def _get_log_directory() -> str:
     """Get the log directory path."""
     # Use XDG_STATE_HOME if available, otherwise ~/.local/state
     xdg_state = os.environ.get('XDG_STATE_HOME', os.path.expanduser('~/.local/state'))
-    return os.path.join(xdg_state, 'espal', 'logs')
+    return os.path.join(xdg_state, 'esppal', 'logs')
 
 
 class ESPal:
@@ -614,7 +614,7 @@ def _handle_daemon_command(args):
     device = getattr(args, 'device', None)
 
     if not args.daemon_command:
-        print("Usage: espal daemon <stop|status>")
+        print("Usage: esppal daemon <stop|status>")
         return 1
 
     client = ESPalClient(vid=vid, pid=pid, device=device, auto_spawn=False)
@@ -741,28 +741,28 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog='''
 Examples:
-  espal list                                      - List available ESP32 devices
-  espal discover                                  - Find your device's VID:PID (interactive)
-  espal monitor                                   - Monitor via daemon (auto-spawns if needed)
-  espal monitor --since-upload                    - Monitor from last upload marker
-  espal monitor --tail 100                        - Start with last 100 lines from buffer
-  espal monitor --replay                          - Replay buffer and exit
-  espal monitor --legacy                          - Use legacy direct serial mode
-  espal status                                    - Show daemon status
-  espal daemon stop                               - Stop the daemon
-  espal -d /dev/ttyUSB0 monitor                   - Monitor a specific device
-  espal -d /dev/ttyUSB0 -b 921600 monitor         - Monitor with specific baudrate
-  espal --vidpid 10c4:ea60 monitor                - Monitor device with VID:PID 10c4:ea60
-  espal --vid 10c4 --pid ea60 monitor             - Monitor device (alternate syntax)
-  espal build                                     - Build the current project
-  espal run                                       - Build and upload to device
-  espal platformio esp32dev build                 - Build using PlatformIO for esp32dev
-  espal platformio esp32dev upload                - Upload using PlatformIO
-  espal -p /path/to/project platformio esp32dev run - Build and upload to a specific project
-  espal arduino esp32:esp32:esp32c3 build         - Build using Arduino CLI
-  espal quit                                      - Terminate all ESPal instances
+  esppal list                                      - List available ESP32 devices
+  esppal discover                                  - Find your device's VID:PID (interactive)
+  esppal monitor                                   - Monitor via daemon (auto-spawns if needed)
+  esppal monitor --since-upload                    - Monitor from last upload marker
+  esppal monitor --tail 100                        - Start with last 100 lines from buffer
+  esppal monitor --replay                          - Replay buffer and exit
+  esppal monitor --legacy                          - Use legacy direct serial mode
+  esppal status                                    - Show daemon status
+  esppal daemon stop                               - Stop the daemon
+  esppal -d /dev/ttyUSB0 monitor                   - Monitor a specific device
+  esppal -d /dev/ttyUSB0 -b 921600 monitor         - Monitor with specific baudrate
+  esppal --vidpid 10c4:ea60 monitor                - Monitor device with VID:PID 10c4:ea60
+  esppal --vid 10c4 --pid ea60 monitor             - Monitor device (alternate syntax)
+  esppal build                                     - Build the current project
+  esppal run                                       - Build and upload to device
+  esppal platformio esp32dev build                 - Build using PlatformIO for esp32dev
+  esppal platformio esp32dev upload                - Upload using PlatformIO
+  esppal -p /path/to/project platformio esp32dev run - Build and upload to a specific project
+  esppal arduino esp32:esp32:esp32c3 build         - Build using Arduino CLI
+  esppal quit                                      - Terminate all ESPal instances
 
-Run 'espal' with no arguments for log directory locations.
+Run 'esppal' with no arguments for log directory locations.
 ''')
     
     # Global options
@@ -875,21 +875,21 @@ Run 'espal' with no arguments for log directory locations.
         print(f"  Monitor logs:  \033[94m{monitor_log_dir}\033[0m")
 
         print("\nExamples:")
-        print("  \033[93mespal list\033[0m                                      - List available ESP32 devices")
-        print("  \033[93mespal discover\033[0m                                  - Find your device's VID:PID (interactive)")
-        print("  \033[93mespal monitor\033[0m                                   - Monitor via daemon (auto-spawns)")
-        print("  \033[93mespal monitor --since-upload\033[0m                    - Monitor from last upload marker")
-        print("  \033[93mespal monitor --tail 100\033[0m                        - Start with last 100 lines")
-        print("  \033[93mespal status\033[0m                                    - Show daemon status")
-        print("  \033[93mespal daemon stop\033[0m                               - Stop the daemon")
-        print("  \033[93mespal -d /dev/ttyUSB0 monitor\033[0m                   - Monitor a specific device")
-        print("  \033[93mespal --vidpid 10c4:ea60 monitor\033[0m                - Monitor device with VID:PID 10c4:ea60")
-        print("  \033[93mespal build\033[0m                                     - Build the current project")
-        print("  \033[93mespal run\033[0m                                       - Build and upload to device")
-        print("  \033[93mespal platformio esp32dev build\033[0m                 - Build using PlatformIO for esp32dev")
-        print("  \033[93mespal quit\033[0m                                      - Terminate all ESPal instances")
+        print("  \033[93mesppal list\033[0m                                      - List available ESP32 devices")
+        print("  \033[93mesppal discover\033[0m                                  - Find your device's VID:PID (interactive)")
+        print("  \033[93mesppal monitor\033[0m                                   - Monitor via daemon (auto-spawns)")
+        print("  \033[93mesppal monitor --since-upload\033[0m                    - Monitor from last upload marker")
+        print("  \033[93mesppal monitor --tail 100\033[0m                        - Start with last 100 lines")
+        print("  \033[93mesppal status\033[0m                                    - Show daemon status")
+        print("  \033[93mesppal daemon stop\033[0m                               - Stop the daemon")
+        print("  \033[93mesppal -d /dev/ttyUSB0 monitor\033[0m                   - Monitor a specific device")
+        print("  \033[93mesppal --vidpid 10c4:ea60 monitor\033[0m                - Monitor device with VID:PID 10c4:ea60")
+        print("  \033[93mesppal build\033[0m                                     - Build the current project")
+        print("  \033[93mesppal run\033[0m                                       - Build and upload to device")
+        print("  \033[93mesppal platformio esp32dev build\033[0m                 - Build using PlatformIO for esp32dev")
+        print("  \033[93mesppal quit\033[0m                                      - Terminate all ESPal instances")
 
-        print("\nFor more detailed information, run: \033[93mespal --help\033[0m")
+        print("\nFor more detailed information, run: \033[93mesppal --help\033[0m")
         return 0
     
     # Handle list command separately since it doesn't need an ESPal instance
@@ -934,7 +934,7 @@ Run 'espal' with no arguments for log directory locations.
             print("  1. Make sure the USB cable is connected properly")
             print("  2. Try a different USB cable (some are power-only)")
             print("  3. Check if the device appears in 'lsusb'")
-            print("  4. Try running 'espal list' to see all devices")
+            print("  4. Try running 'esppal list' to see all devices")
             return 1
 
         if len(new_devices) > 1:
@@ -966,9 +966,9 @@ Run 'espal' with no arguments for log directory locations.
                 print(f"  upload_vidpid = {vid}:{pid}\033[0m")
 
                 print("\n2. Then use ESPal normally:")
-                print(f"\n\033[96m  espal monitor\033[0m")
+                print(f"\n\033[96m  esppal monitor\033[0m")
                 print(f"\n  Or specify VID:PID on command line:")
-                print(f"\n\033[96m  espal --vidpid {vid}:{pid} monitor\033[0m\n")
+                print(f"\n\033[96m  esppal --vidpid {vid}:{pid} monitor\033[0m\n")
                 return 0
 
         print("="*60)
@@ -986,8 +986,8 @@ Run 'espal' with no arguments for log directory locations.
             
             # Find PIDs of ESPal processes (simple approach)
             try:
-                # Use pgrep to find processes with "espal" in their name
-                result = subprocess.run(["pgrep", "-f", "espal"], 
+                # Use pgrep to find processes with "esppal" in their name
+                result = subprocess.run(["pgrep", "-f", "esppal"], 
                                        stdout=subprocess.PIPE, 
                                        stderr=subprocess.PIPE,
                                        text=True)
@@ -1038,7 +1038,7 @@ Run 'espal' with no arguments for log directory locations.
                 pid = parts[1].strip()
 
     # Create ESPal instance
-    espal = ESPal(project_dir=args.project, device=args.device, vid=vid, pid=pid)
+    esppal = ESPal(project_dir=args.project, device=args.device, vid=vid, pid=pid)
     
     try:
         # Execute requested command
@@ -1046,71 +1046,71 @@ Run 'espal' with no arguments for log directory locations.
             # Check for legacy mode
             if getattr(args, 'legacy', False):
                 # Use legacy direct serial mode
-                if not espal.start_monitor(args.baudrate):
+                if not esppal.start_monitor(args.baudrate):
                     return 1
 
                 # Wait for monitor to exit
-                espal.wait_for_completion()
+                esppal.wait_for_completion()
             else:
                 # Use daemon-based monitoring (default)
-                espal.cleanup()  # Don't need ESPal instance for daemon mode
+                esppal.cleanup()  # Don't need ESPal instance for daemon mode
                 return _run_daemon_monitor(args, vid, pid, args.device)
         
         elif args.command == 'build':
             # Build project
-            if not espal.run_build_command('build', args.build_args):
+            if not esppal.run_build_command('build', args.build_args):
                 return 1
             
             # Wait for build to complete
-            while espal.is_building:
+            while esppal.is_building:
                 time.sleep(0.1)
             
-            return 0 if espal.builder.get_exit_code() == 0 else 1
+            return 0 if esppal.builder.get_exit_code() == 0 else 1
         
         elif args.command == 'upload':
             # Upload firmware
-            if not espal.run_build_command('upload', args.upload_args):
+            if not esppal.run_build_command('upload', args.upload_args):
                 return 1
             
             # Wait for upload to complete
-            while espal.is_building:
+            while esppal.is_building:
                 time.sleep(0.1)
             
-            return 0 if espal.builder.get_exit_code() == 0 else 1
+            return 0 if esppal.builder.get_exit_code() == 0 else 1
         
         elif args.command == 'run':
             # Build and upload
             # First build
-            if not espal.run_build_command('build', args.run_args):
+            if not esppal.run_build_command('build', args.run_args):
                 return 1
             
             # Wait for build to complete
-            while espal.is_building:
+            while esppal.is_building:
                 time.sleep(0.1)
             
             # If build succeeded, upload
-            if espal.builder.get_exit_code() == 0:
-                if not espal.run_build_command('upload', args.run_args):
+            if esppal.builder.get_exit_code() == 0:
+                if not esppal.run_build_command('upload', args.run_args):
                     return 1
                 
                 # Wait for upload to complete
-                while espal.is_building:
+                while esppal.is_building:
                     time.sleep(0.1)
                 
-                return 0 if espal.builder.get_exit_code() == 0 else 1
+                return 0 if esppal.builder.get_exit_code() == 0 else 1
             else:
                 return 1
         
         elif args.command == 'clean':
             # Clean project
-            if not espal.run_build_command('clean', args.clean_args):
+            if not esppal.run_build_command('clean', args.clean_args):
                 return 1
             
             # Wait for clean to complete
-            while espal.is_building:
+            while esppal.is_building:
                 time.sleep(0.1)
             
-            return 0 if espal.builder.get_exit_code() == 0 else 1
+            return 0 if esppal.builder.get_exit_code() == 0 else 1
         
         elif args.command == 'platformio':
             # PlatformIO commands
@@ -1119,11 +1119,11 @@ Run 'espal' with no arguments for log directory locations.
             
             if cmd == 'monitor':
                 # Just start the monitor
-                if not espal.start_monitor(args.baudrate):
+                if not esppal.start_monitor(args.baudrate):
                     return 1
                 
                 # Wait for monitor to exit
-                espal.wait_for_completion()
+                esppal.wait_for_completion()
             else:
                 # Convert to standard commands
                 command_map = {
@@ -1149,14 +1149,14 @@ Run 'espal' with no arguments for log directory locations.
                 elif cmd == 'clean':
                     command += " --target clean"
                 
-                if not espal.run_build_command(command_map[cmd], command):
+                if not esppal.run_build_command(command_map[cmd], command):
                     return 1
                 
                 # Wait for command to complete
-                while espal.is_building:
+                while esppal.is_building:
                     time.sleep(0.1)
                 
-                return 0 if espal.builder.get_exit_code() == 0 else 1
+                return 0 if esppal.builder.get_exit_code() == 0 else 1
         
         elif args.command == 'arduino':
             # Arduino commands
@@ -1165,11 +1165,11 @@ Run 'espal' with no arguments for log directory locations.
             
             if cmd == 'monitor':
                 # Just start the monitor
-                if not espal.start_monitor(args.baudrate):
+                if not esppal.start_monitor(args.baudrate):
                     return 1
                 
                 # Wait for monitor to exit
-                espal.wait_for_completion()
+                esppal.wait_for_completion()
             else:
                 # Convert to standard commands
                 command_map = {
@@ -1186,20 +1186,20 @@ Run 'espal' with no arguments for log directory locations.
                 if cmd == 'build':
                     command = f"arduino-cli compile --fqbn {board} ."
                 elif cmd == 'upload':
-                    port = args.device or espal.current_device or ""
+                    port = args.device or esppal.current_device or ""
                     port_arg = f"--port {port}" if port else ""
                     command = f"arduino-cli upload --fqbn {board} {port_arg} ."
                 elif cmd == 'clean':
                     command = f"arduino-cli compile --clean --fqbn {board} ."
                 
-                if not espal.run_build_command(command_map[cmd], command):
+                if not esppal.run_build_command(command_map[cmd], command):
                     return 1
                 
                 # Wait for command to complete
-                while espal.is_building:
+                while esppal.is_building:
                     time.sleep(0.1)
                 
-                return 0 if espal.builder.get_exit_code() == 0 else 1
+                return 0 if esppal.builder.get_exit_code() == 0 else 1
         
         elif args.command == 'espidf':
             # ESP-IDF commands
@@ -1208,11 +1208,11 @@ Run 'espal' with no arguments for log directory locations.
             
             if cmd == 'monitor':
                 # Just start the monitor
-                if not espal.start_monitor(args.baudrate):
+                if not esppal.start_monitor(args.baudrate):
                     return 1
                 
                 # Wait for monitor to exit
-                espal.wait_for_completion()
+                esppal.wait_for_completion()
             else:
                 # Convert to standard commands
                 command_map = {
@@ -1233,30 +1233,30 @@ Run 'espal' with no arguments for log directory locations.
                 if cmd == 'build':
                     command += " build"
                 elif cmd == 'flash':
-                    port = args.device or espal.current_device or ""
+                    port = args.device or esppal.current_device or ""
                     port_arg = f"-p {port}" if port else ""
                     command += f" {port_arg} flash"
                 elif cmd == 'clean':
                     command += " clean"
                 
-                if not espal.run_build_command(command_map[cmd], command):
+                if not esppal.run_build_command(command_map[cmd], command):
                     return 1
                 
                 # Wait for command to complete
-                while espal.is_building:
+                while esppal.is_building:
                     time.sleep(0.1)
                 
-                return 0 if espal.builder.get_exit_code() == 0 else 1
+                return 0 if esppal.builder.get_exit_code() == 0 else 1
         
         return 0
     
     except KeyboardInterrupt:
         print("\nExiting...")
-        espal.cleanup()
+        esppal.cleanup()
         return 1
     
     finally:
-        espal.cleanup()
+        esppal.cleanup()
 
 
 if __name__ == "__main__":

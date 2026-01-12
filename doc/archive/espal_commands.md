@@ -6,30 +6,30 @@
 
 ```bash
 # Start monitor (auto-detects device)
-espal monitor
+esppal monitor
 
 # Start monitor with specific device
-espal -d /dev/ttyUSB0 monitor
+esppal -d /dev/ttyUSB0 monitor
 
 # Start monitor with USB VID:PID
-espal --vidpid 10c4:ea60 monitor
+esppal --vidpid 10c4:ea60 monitor
 
 # Start monitor with separate VID and PID
-espal --vid 10c4 --pid ea60 monitor
+esppal --vid 10c4 --pid ea60 monitor
 ```
 
 ### Listing Devices
 
 ```bash
 # List all connected ESP32 devices
-espal list
+esppal list
 ```
 
 ### Discovering Device VID/PID
 
 ```bash
 # Interactive VID/PID discovery
-espal discover
+esppal discover
 
 # This will guide you through:
 # 1. Disconnecting your device
@@ -41,34 +41,34 @@ espal discover
 
 ```bash
 # Upload firmware to ESP32
-espal upload
+esppal upload
 
 # Upload to specific device by VID:PID
-espal --vidpid 10c4:ea60 upload
+esppal --vidpid 10c4:ea60 upload
 ```
 
 ### Building Project
 
 ```bash
 # Build the project
-espal build
+esppal build
 
 # Build and upload in one command
-espal run
+esppal run
 ```
 
 ### Cleaning Project
 
 ```bash
 # Clean build files
-espal clean
+esppal clean
 ```
 
 ### Quitting ESPal
 
 ```bash
 # Cleanly exit ESPal
-espal quit
+esppal quit
 ```
 
 ## Interactive Commands (While Monitor is Running)
@@ -94,18 +94,18 @@ If the server gets stuck:
 
 1. First try the quit command:
    ```bash
-   espal_cs quit
+   esppal_cs quit
    ```
 
 2. If that doesn't work, kill all ESPal processes:
    ```bash
-   pkill -f espal
+   pkill -f esppal
    ```
 
 3. Remove any stale socket files:
    ```bash
-   rm -f /tmp/espal_socket
-   rm -f /tmp/espal.lock
+   rm -f /tmp/esppal_socket
+   rm -f /tmp/esppal.lock
    ```
 
 ### Upload Hanging
@@ -114,13 +114,13 @@ If upload hangs, it's likely because the server is stuck in a "building" state:
 
 1. Check status:
    ```bash
-   espal_cs status
+   esppal_cs status
    ```
 
 2. If building is stuck, quit and restart:
    ```bash
-   espal_cs quit
-   espal_cs monitor
+   esppal_cs quit
+   esppal_cs monitor
    ```
 
 ## USB Device Selection
@@ -165,12 +165,12 @@ upload_pid = ea60
 
 ```bash
 # Method 1: Interactive discovery (Recommended)
-espal discover
+esppal discover
 # Follow the prompts to disconnect/reconnect device
 # ESPal will show VID:PID and configuration examples
 
 # Method 2: Use ESPal list
-espal list
+esppal list
 
 # Method 3: Use lsusb (Linux)
 lsusb
@@ -182,7 +182,7 @@ lsusb
 **Example discover session:**
 
 ```
-$ espal discover
+$ esppal discover
 
 ╔═══════════════════════════════════════════════════════╗
 ║          ESPal USB Device Discovery                   ║
@@ -220,7 +220,7 @@ To use this device with ESPal:
 
 2. Then use ESPal normally:
 
-  espal monitor
+  esppal monitor
 ```
 
 ### Working with Multiple Devices
@@ -243,10 +243,10 @@ Then work with each independently:
 
 ```bash
 # Terminal 1: Monitor main board
-espal platformio main_board monitor
+esppal platformio main_board monitor
 
 # Terminal 2: Monitor debug board
-espal platformio debug_board monitor
+esppal platformio debug_board monitor
 ```
 
 ## Server Architecture
