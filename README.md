@@ -29,13 +29,13 @@ These operations conflict because only one process can hold the port at a time. 
 ### Using pipx (recommended)
 
 ```bash
-pipx install espal
+pipx install esp-pal
 ```
 
 ### Using pip
 
 ```bash
-pip install espal
+pip install esp-pal
 ```
 
 ### From source
